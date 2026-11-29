@@ -13,6 +13,16 @@
 - **经营分析**　按日期查看成交、实收、成本和毛利，多人版店长可导出汇总 CSV。
 - **采购测算**　在本机比较供应商报价、预算、单件成本与预计利润。
 
+## 界面演示
+
+| 收银 | 经营总览 | 经营趋势与分类销售 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/cashier.jpg" width="220" alt="收银"> | <img src="docs/screenshots/ledger-overview.jpg" width="220" alt="经营总览"> | <img src="docs/screenshots/ledger-trends.jpg" width="220" alt="经营趋势与分类销售"> |
+
+| 库存与成本分析 | 仓库 | 我的 |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/ledger-stock-cost.jpg" width="220" alt="库存与成本分析"> | <img src="docs/screenshots/warehouse.jpg" width="220" alt="仓库"> | <img src="docs/screenshots/profile.jpg" width="220" alt="我的"> |
+
 ## 本地运行
 
 1. 在 GitHub 下载源码 ZIP 并解压，或克隆本仓库。

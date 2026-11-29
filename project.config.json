@@ -17,7 +17,9 @@
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "docs/screenshots" }
+    ],
     "include": []
   },
   "appid": "touristappid",
