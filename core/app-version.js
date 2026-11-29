@@ -2,7 +2,7 @@ const storage = require('./storage')
 const store = require('./store')
 
 const VERSION = '0.9.5'
-const LABEL = '开发测试版V0.9.5'
+const LABEL = '正式版v0.9.5'
 const BLOCK_KEY = 'client_version_block_v1'
 
 let showing = false
@@ -49,7 +49,7 @@ function modalContent(details) {
     String((details && details.currentVersion) || VERSION) +
     '\n最低版本：' +
     String((details && details.minClientVersion) || '无法识别') +
-    '\n请联系开发人员获取最新测试版本'
+    '\n请获取最新版本后重试'
   )
 }
 

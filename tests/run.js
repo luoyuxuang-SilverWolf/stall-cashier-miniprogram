@@ -400,7 +400,7 @@ function testClientVersionContract() {
   const serverGate = require('../cloudfunctions/checkout/version-gate')
 
   equal(clientVersion.VERSION, '0.9.5', '客户端版本必须升级为 0.9.5')
-  equal(clientVersion.LABEL, '开发测试版V0.9.5', '展示版本必须统一')
+  equal(clientVersion.LABEL, '正式版v0.9.5', '展示版本必须统一')
   equal(clientVersion.compare('0.9.1', '0.9.1'), 0, '相同版本必须兼容')
   equal(clientVersion.compare('0.10.0', '0.9.1'), 1, '版本比较不能按字符串排序')
   equal(clientVersion.compare('0.9.0', '0.9.1'), -1, '低版本必须被识别')
@@ -800,7 +800,7 @@ function testStaticSecurityBoundaries() {
   ok(helpMarkup.includes('亮码收款前会先在云端锁定库存 5 分钟'), '帮助页必须说明多人库存锁规则')
   ok(helpMarkup.includes('单人版数据只保存在原手机'), '帮助页必须正确说明单人版数据范围')
   ok(helpMarkup.includes('多人版的商品、分类、订单和库存以云端为准'), '帮助页必须正确说明多人版数据范围')
-  ok(aboutMarkup.includes('当前为开发测试版'), '关于页必须说明当前研发阶段')
+  ok(aboutMarkup.includes('本版源码已在 GitHub 以 MIT 许可证公开'), '关于页必须说明开源许可')
   ok(aboutMarkup.includes('市销二班双十一牛逼克拉斯小组'), '关于页特别鸣谢不得被修改')
   ok(orderListPage.includes('sum.payCountMap'), '收款方式占比必须按订单数统计，不能只按金额')
   ok(orderListMarkup.includes('按订单数'), '收款方式必须标明占比统计口径')
@@ -1156,7 +1156,7 @@ function testDiagnosticLogExport() {
       durationMs: 170
     }), true, '本机日志应能写入')
     storageMap['stall:diagnostic_log_v1'][0].creditPhone = '13800138000'
-    const result = log.exportFile('开发测试版V0.9.3')
+    const result = log.exportFile('正式版v0.9.5')
     equal(result.ok, true, '本机日志应能生成文件')
     equal(written.path, 'wxfile://user/stall-diagnostic-log.txt', '日志必须写入用户文件目录')
     equal(written.encoding, 'utf8', '日志必须使用 UTF-8 编码')

@@ -32,8 +32,8 @@
       <text class="l-value">亮码前先锁库存，防止多人超卖；成员称呼必须唯一。店员可以查看全体收银员汇总排名，但不能查看其他人的订单明细。</text>
     </view>
     <view class="line last">
-      <text class="l-label">当前阶段</text>
-      <text class="l-value">当前为开发测试版，仍需持续进行真机、弱网、并发和云端部署验收，不建议直接用于未经验证的正式经营。</text>
+      <text class="l-label">开源信息</text>
+      <text class="l-value">本版源码已在 GitHub 以 MIT 许可证公开。</text>
     </view>
   </view>
 
