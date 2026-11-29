@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="hero">
+    <view class="check">✓</view>
+    <view class="hero-title">{{heroTitle}}</view>
+    <view class="hero-amount num"><text class="yen">¥</text>{{amountText}}</view>
+    <view class="hero-sub">{{countText}}</view>
+  </view>
+
+  <view class="card info">
+    <view class="row between line">
+      <text class="muted">收款方式</text>
+      <text>{{payName}}</text>
+    </view>
+    <view class="row between line" wx:if="{{isCredit}}">
+      <text class="muted">赊账人</text>
+      <text>{{creditName || '未填写'}}</text>
+    </view>
+    <view class="row between line" wx:if="{{changeText}}">
+      <text class="muted">应找零</text>
+      <text class="num change">¥{{changeText}}</text>
+    </view>
+    <view class="row between line" wx:if="{{hasProfit}}">
+      <text class="muted">本单毛利</text>
+      <text class="num accent">¥{{profitText}}</text>
+    </view>
+  </view>
+
+  <view class="tip">没设置成本的商品，毛利会显示为空，不影响记账</view>
+
+  <view class="actions">
+    <view class="btn btn-primary" bindtap="goCashier">继续收银（{{countdown}}）</view>
+    <view class="btn btn-ghost mt16" bindtap="goDetail">查看这笔订单</view>
+  </view>
+</view>

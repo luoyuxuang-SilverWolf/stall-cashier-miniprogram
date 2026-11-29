@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="title">选品采购</view>
+  <view class="hint">这里只保存本机采购草稿。选中商品不会创建仓库商品或增加库存，实际进货请到仓库单独入库。</view>
+  <view class="toolbar">
+    <view class="button" bindtap="addCandidate">新增候选品</view>
+    <view class="button secondary" bindtap="goCompare">对比决策</view>
+  </view>
+  <view class="filters">
+    <view class="filter {{filter === 'all' ? 'active' : ''}}" data-value="all" bindtap="setFilter">全部</view>
+    <view class="filter {{filter === 'candidate' ? 'active' : ''}}" data-value="candidate" bindtap="setFilter">待选</view>
+    <view class="filter {{filter === 'selected' ? 'active' : ''}}" data-value="selected" bindtap="setFilter">已选</view>
+    <view class="filter {{filter === 'rejected' ? 'active' : ''}}" data-value="rejected" bindtap="setFilter">放弃</view>
+  </view>
+  <view class="card" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="openCandidate">
+    <view class="row"><text class="name">{{item.name}}</text><text class="pill">{{item.statusText}}</text></view>
+    <view class="subtitle top-gap">{{item.category || '未分类'}}{{item.spec ? ' · ' + item.spec : ''}} · {{item.quoteCount}} 份报价</view>
+    <view class="metric"><text>最低到手成本</text><text class="value">{{item.unitCostText}}</text></view>
+    <view class="metric"><text>目标售价 / 预估毛利率</text><text class="value">{{item.priceText}} / {{item.marginText}}</text></view>
+    <view class="subtitle" wx:if="{{item.decision}}">取舍：{{item.decision}}</view>
+  </view>
+  <view class="empty" wx:if="{{!rows.length}}">还没有符合条件的候选品</view>
+  <view class="card">
+    <view class="subtitle">本机备份可用于换机迁移。导入会覆盖本机现有采购草稿，不影响仓库与订单。</view>
+    <view class="actions"><view class="button quiet" bindtap="exportBackup">导出备份</view><view class="button quiet" bindtap="importBackup">导入备份</view></view>
+    <view class="actions"><view class="button danger" bindtap="clearAll">清空本机采购草稿</view></view>
+  </view>
+</view>

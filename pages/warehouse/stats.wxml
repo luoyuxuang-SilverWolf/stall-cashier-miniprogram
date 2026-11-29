@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-label">{{!canViewCost ? '库存概览' : missingCost ? '已知库存总值（部分成本未填）' : '库存总值（按加权平均成本）'}}</view>
+    <view class="hero-amount num">{{canViewCost ? '¥' + valueText : '成本未开放'}}</view>
+    <view class="hero-sub">{{sku}} 个商品 · 在售 {{onShelf}} · 下架 {{offShelf}}</view>
+  </view>
+
+  <view class="metrics">
+    <view class="metric">
+      <text class="m-num num">{{canViewCost ? '¥' + purchaseText : '—'}}</text>
+      <text class="m-cap">近 7 天进货</text>
+    </view>
+    <view class="metric">
+      <text class="m-num num warn">{{outOfStock}}</text>
+      <text class="m-cap">缺货商品</text>
+    </view>
+    <view class="metric">
+      <text class="m-num num">{{lowStock}}</text>
+      <text class="m-cap">库存偏低</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">分类库存金额</text>
+      <text wx:if="{{canViewMovements}}" class="card-extra" bindtap="goLogs">查看流水 ›</text>
+    </view>
+
+    <view wx:if="{{!cats.length}}" class="hint">还没有商品</view>
+
+    <view class="cat-row" wx:for="{{cats}}" wx:key="id">
+      <view class="cat-top">
+        <text class="cat-name">{{item.name}}</text>
+        <text class="cat-value num">{{canViewCost ? '¥' + item.valueText : '—'}}<text wx:if="{{canViewCost && item.missingCost}}"> + 未知</text></text>
+      </view>
+      <view class="cat-track">
+        <view class="cat-fill" style="width: {{item.w}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">滞销商品</text>
+      <text class="card-extra">30 天没卖出</text>
+    </view>
+
+    <view wx:if="{{slowEmpty}}" class="hint">没有滞销商品，挺好</view>
+
+    <view class="slow-row" wx:for="{{slow}}" wx:key="id">
+      <view class="slow-main">
+        <text class="slow-name">{{item.name}}</text>
+        <text class="slow-sub">还剩 {{item.stockText}} {{item.unit}}</text>
+      </view>
+      <text class="slow-value num">{{!canViewCost ? '—' : item.costKnown ? '¥' + item.valueText : '成本未知'}}</text>
+    </view>
+  </view>
+
+  <view class="foot-note">库存金额按加权平均成本计算，会随每次入库自动更新</view>
+  <view class="bottom-space"></view>
+</view>

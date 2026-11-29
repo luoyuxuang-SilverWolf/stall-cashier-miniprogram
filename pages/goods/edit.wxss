@@ -1,0 +1,86 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.money-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.money-sign {
+  font-size: 28rpx;
+  color: var(--text-2);
+  margin-right: 4rpx;
+}
+
+.arrow {
+  margin-left: 8rpx;
+  font-size: 32rpx;
+  color: var(--text-3);
+}
+
+.inline-input {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 24rpx;
+}
+
+.inline-field {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 24rpx;
+  border-radius: 16rpx;
+  background: var(--bg);
+  font-size: 28rpx;
+}
+
+.inline-btn {
+  flex: none;
+  margin-left: 16rpx;
+  height: 80rpx;
+  padding: 0 36rpx;
+  border-radius: 16rpx;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 27rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tip {
+  margin: 24rpx 8rpx 0;
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.bottom-space {
+  height: 140rpx;
+}
+
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.footer-bar .btn {
+  flex: 1;
+}
+
+.footer-bar .btn:first-child {
+  margin-right: 20rpx;
+  flex: 0 0 200rpx;
+}
+
+.flex1 {
+  flex: 1;
+}

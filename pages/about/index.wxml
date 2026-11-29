@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="about-head">
+    <image class="logo" src="/assets/logo.png" mode="aspectFit"></image>
+    <view class="app-name">摆摊收银台</view>
+    <view class="app-ver">版本 {{version}}</view>
+  </view>
+
+  <view class="card thanks-card">
+    <view class="thanks-title">特别鸣谢</view>
+    <view class="thanks-name">市销二班双十一牛逼克拉斯小组</view>
+  </view>
+
+  <view class="card">
+    <view class="line">
+      <text class="l-label">它是什么</text>
+      <text class="l-value">面向摆摊场景的轻量收银与经营记账工具，支持选品、优惠、亮码收款、库存、账本、成本毛利和多人协作。</text>
+    </view>
+    <view class="line">
+      <text class="l-label">两种模式</text>
+      <text class="l-value">单人版可离线使用，业务数据只保存在当前手机；多人版使用共享云端商品、库存和订单，并由云端统一校验成员权限与库存。</text>
+    </view>
+    <view class="line">
+      <text class="l-label">收款边界</text>
+      <text class="l-value">小程序只负责展示收款码和记录订单，不经手资金，也不能读取真实到账结果。是否到账请以微信、支付宝或现金实收为准。</text>
+    </view>
+    <view class="line">
+      <text class="l-label">金额规则</text>
+      <text class="l-value">金额统一使用整数“分”计算，折扣按固定顺序处理并进行可核对的分摊；成本未知时毛利显示“—”，不会按零成本计算。</text>
+    </view>
+    <view class="line">
+      <text class="l-label">多人安全</text>
+      <text class="l-value">亮码前先锁库存，防止多人超卖；成员称呼必须唯一。店员可以查看全体收银员汇总排名，但不能查看其他人的订单明细。</text>
+    </view>
+    <view class="line last">
+      <text class="l-label">当前阶段</text>
+      <text class="l-value">当前为开发测试版，仍需持续进行真机、弱网、并发和云端部署验收，不建议直接用于未经验证的正式经营。</text>
+    </view>
+  </view>
+
+  <view class="foot">Made for 摆摊的人</view>
+  <view class="bottom-space"></view>
+</view>

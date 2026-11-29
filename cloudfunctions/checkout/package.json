@@ -1,0 +1,9 @@
+{
+  "name": "checkout",
+  "version": "0.9.5",
+  "description": "摆摊收银 - 云端结算（事务扣库存）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,127 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.head {
+  margin-bottom: 20rpx;
+}
+
+.amount {
+  font-size: 60rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+}
+
+.meta {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.phone-link {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.ok {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.warn {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.settle-btn {
+  margin-top: 24rpx;
+  height: 84rpx;
+  border-radius: 42rpx;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settle-btn.ghost {
+  background: var(--bg);
+  color: var(--text-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.item-name .tag {
+  margin-left: 10rpx;
+}
+
+.item-sub {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.item-amount {
+  flex: none;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.line {
+  padding: 14rpx 0;
+  font-size: 27rpx;
+}
+
+.total {
+  margin-top: 6rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--line);
+  font-size: 30rpx;
+}
+
+.accent {
+  color: var(--primary);
+}
+
+.hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.bottom-space {
+  height: 40rpx;
+}
+
+.footer-bar {
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}

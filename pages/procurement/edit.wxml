@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="card">
+    <view class="title">候选商品</view>
+    <view class="hint">选品资料仅保存在当前微信的本机小程序中，不会自动建立商品或入库。</view>
+    <view class="field"><view class="label">名称 *</view><input class="input" value="{{name}}" maxlength="40" placeholder="例如：钥匙扣" data-field="name" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">规格</view><input class="input" value="{{spec}}" maxlength="60" placeholder="颜色、尺寸等" data-field="spec" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">分类</view><input class="input" value="{{category}}" maxlength="30" placeholder="例如：饰品" data-field="category" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">目标售价（元，可留空）</view><input class="input" type="digit" value="{{targetPriceText}}" placeholder="未定价可留空" data-field="targetPriceText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">预计销量（件，可留空）</view><input class="input" type="number" value="{{forecastQtyText}}" placeholder="未预估可留空" data-field="forecastQtyText" bindinput="onFieldInput" /></view>
+    <picker range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange"><view class="field"><view class="label">选品结论</view><view class="select">{{statusOptions[statusIndex].label}} ›</view></view></picker>
+    <view class="field"><view class="label">取舍原因</view><textarea class="textarea" value="{{decision}}" maxlength="200" placeholder="记录选择或放弃的原因" data-field="decision" bindinput="onFieldInput" /></view>
+  </view>
+  <view class="card" wx:if="{{candidateId}}">
+    <view class="row"><view class="title">供应商报价</view><text class="accent" bindtap="addQuote">＋ 添加</text></view>
+    <view class="hint" wx:if="{{!quotes.length}}">还没有报价。添加后可查看到手成本、投入与预估利润。</view>
+    <view class="quote" wx:for="{{quotes}}" wx:key="id" data-id="{{item.id}}" bindtap="openQuote">
+      <view class="row"><text class="value">{{item.supplier}}</text><text class="accent">编辑 ›</text></view>
+      <view class="mini">采购价 ¥{{item.unitPriceText}} · 起订 {{item.minQty}} 件 · 到手单件 {{item.unitCostText}}</view>
+    </view>
+  </view>
+  <view class="card" wx:else><view class="hint">保存候选品后即可添加多个供应商报价。</view></view>
+  <view class="sticky"><view class="button" bindtap="saveAndReturn">保存候选品</view></view>
+  <view class="button danger" wx:if="{{candidateId}}" bindtap="deleteCandidate">删除候选品</view>
+</view>

@@ -1,0 +1,97 @@
+<view class="page">
+  <view class="user-card" bindtap="goProfile" hover-class="card-hover">
+    <view class="avatar-wrap">
+      <image wx:if="{{profAvatar}}" class="avatar-img" src="{{profAvatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-char">{{avatarChar}}</view>
+    </view>
+
+    <view class="user-main">
+      <view class="user-row">
+        <text class="user-name">{{loggedIn ? profName : '未登录'}}</text>
+        <text class="user-badge">{{badge}}</text>
+      </view>
+      <view class="user-sub">{{subDesc}}</view>
+    </view>
+
+    <text class="arrow">›</text>
+  </view>
+
+  <view class="shop-card">
+    <view class="shop-label">我的摊位</view>
+    <input
+      class="shop-name"
+      value="{{shopName}}"
+      placeholder="点这里改摊位名"
+      placeholder-class="shop-ph"
+      maxlength="16"
+      disabled="{{!canManageShop}}"
+      bindinput="onNameInput"
+      bindblur="onNameBlur"
+      bindconfirm="onNameBlur"
+    />
+
+    <view class="today">
+      <view class="t-item">
+        <text class="t-n num">¥{{todayText}}</text>
+        <text class="t-c">今日流水</text>
+      </view>
+      <view class="t-line"></view>
+      <view class="t-item">
+        <text class="t-n num">{{countText}}</text>
+        <text class="t-c">今日单数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu">
+    <view class="item" bindtap="onMode" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">收银模式</view>
+        <view class="i-desc">{{modeDesc}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="item" wx:if="{{isTeam}}" bindtap="onTeam" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">多人收银</view>
+        <view class="i-desc">{{teamDesc}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="item" bindtap="goProcurement" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">采购管理</view>
+        <view class="i-desc">本机选品、报价对比与利润测算</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="item" bindtap="goSettings" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">设置</view>
+        <view class="i-desc">收款码、收银偏好、分类管理、数据</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="item" bindtap="goHelp" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">帮助与反馈</view>
+        <view class="i-desc">常见问题、给开发者提反馈</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <view class="item" bindtap="goAbout" hover-class="item-hover">
+      <view class="item-main">
+        <view class="i-name">关于</view>
+        <view class="i-desc">版本与数据说明</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="version">摆摊收银台 {{version}}</view>
+</view>

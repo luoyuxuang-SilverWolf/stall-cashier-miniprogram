@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="types">
+    <view
+      class="type {{type === item.key ? 'on' : ''}}"
+      wx:for="{{types}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onType"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="group" wx:for="{{groups}}" wx:key="date">
+    <view class="group-head">{{item.label}}</view>
+
+    <view class="card list">
+      <view class="item" wx:for="{{item.items}}" wx:for-item="l" wx:key="id">
+        <view class="item-left">
+          <view class="item-name">
+            <text class="name-text">{{l.name}}</text>
+            <text class="tag tag-gray">{{l.typeName}}</text>
+          </view>
+          <view class="item-sub">{{l.time}}<text wx:if="{{l.operatorName}}"> · {{l.operatorName}}</text><text wx:if="{{l.remark}}"> · {{l.remark}}</text></view>
+        </view>
+        <view class="item-right">
+          <text class="delta num {{l.deltaUp ? 'up' : 'down'}}">{{l.deltaText}}</text>
+          <text class="after num">结存 {{l.afterText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{empty && !historyLoading && !historyError && !historyHasMore}}" class="empty">
+    <view class="empty-title">还没有库存变动</view>
+    <view class="empty-desc">入库、卖出、盘点之后，这里会留下每一笔记录</view>
+  </view>
+  <view wx:if="{{isTeam && historyError}}" class="empty" bindtap="retryHistory">{{historyError}} · 点击重试</view>
+  <view wx:if="{{isTeam && historyLoading}}" class="empty">正在读取历史库存流水…</view>
+  <view wx:if="{{isTeam && historyHasMore && !historyLoading}}" class="empty" bindtap="loadMore">加载更多流水</view>
+
+  <view class="bottom-space"></view>
+</view>

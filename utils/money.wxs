@@ -1,0 +1,25 @@
+// 金额格式化（WXS 版本，供 WXML 直接调用）
+// 注意：WXS 语法受限，只能用 var / function / module.exports
+
+var fmt = function (fen) {
+  if (fen === null || fen === undefined || fen === '') return '—'
+  var n = Math.round(fen)
+  var neg = n < 0
+  if (neg) n = -n
+  var y = Math.floor(n / 100)
+  var c = n % 100
+  var cs = c < 10 ? '0' + c : '' + c
+  var s = y + '.' + cs
+  return neg ? '-' + s : s
+}
+
+var qty = function (q) {
+  if (q === null || q === undefined || q === '') return '0'
+  var n = Math.round(q * 100) / 100
+  return '' + n
+}
+
+module.exports = {
+  fmt: fmt,
+  qty: qty
+}

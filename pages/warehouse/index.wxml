@@ -1,0 +1,104 @@
+<view class="layout">
+  <scroll-view scroll-y class="body">
+    <view class="hero">
+      <view class="hero-label">{{!canViewCost ? '库存概览' : summary.missingCost ? '已知库存总值（部分成本未填）' : '库存总值（按成本）'}}</view>
+      <view class="hero-amount num">{{canViewCost ? '¥' + summary.valueText : '成本未开放'}}</view>
+      <view class="hero-grid">
+        <view class="hero-item">
+          <text class="n">{{summary.onShelf}}</text>
+          <text class="c">在售</text>
+        </view>
+        <view class="hero-item">
+          <text class="n">{{summary.offShelf}}</text>
+          <text class="c">下架</text>
+        </view>
+        <view class="hero-item">
+          <text class="n warn">{{summary.outOfStock}}</text>
+          <text class="c">缺货</text>
+        </view>
+        <view class="hero-item">
+          <text class="n">{{summary.lowStock}}</text>
+          <text class="c">偏低</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick">
+      <view class="quick-item" wx:if="{{canCreate}}" bindtap="goAddGoods">
+        <text class="q-icon">＋</text>
+        <text class="q-name">新建商品</text>
+      </view>
+      <view class="quick-item" wx:if="{{canViewMovements}}" bindtap="goLogs">
+        <text class="q-icon">≡</text>
+        <text class="q-name">流水</text>
+      </view>
+      <view class="quick-item" bindtap="goStats">
+        <text class="q-icon">◔</text>
+        <text class="q-name">统计</text>
+      </view>
+    </view>
+
+    <view class="toolbar">
+      <view class="search-box">
+        <input
+          class="search-input"
+          value="{{keyword}}"
+          placeholder="搜索商品"
+          placeholder-class="ph"
+          bindinput="onSearch"
+        />
+      </view>
+      <view wx:if="{{canShelf}}" class="batch-btn {{batchMode ? 'on' : ''}}" bindtap="toggleBatch">{{batchMode ? '取消' : '批量'}}</view>
+    </view>
+
+    <view class="filters">
+      <view
+        class="filter {{filter === item.key ? 'on' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onFilter"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="list">
+      <view class="row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onRow">
+        <view wx:if="{{batchMode}}" class="check {{item.selected ? 'on' : ''}}"></view>
+
+        <view class="row-main">
+          <view class="row-name">
+            <text class="name-text">{{item.name}}</text>
+            <text wx:if="{{item.catName}}" class="tag tag-gray">{{item.catName}}</text>
+            <text wx:if="{{!item.onShelf}}" class="tag tag-gray">已下架</text>
+            <text wx:if="{{item.low}}" class="tag tag-red">缺货</text>
+            <text wx:if="{{item.warn && !item.low}}" class="tag">偏低</text>
+            <text wx:if="{{item.syncError}}" class="tag tag-red">同步冲突</text>
+          </view>
+          <view class="row-sub">
+            库存 {{item.stockText}}{{item.unit}} · {{canViewCost ? '均价 ' + (item.costText === '—' ? '—' : '¥' + item.costText) + ' · ' : ''}}售价 ¥{{item.priceText}}
+          </view>
+        </view>
+
+        <view wx:if="{{!batchMode && canShelf}}" class="switch-wrap" catchtap="noop">
+          <switch checked="{{item.onShelf}}" data-id="{{item.id}}" color="#FF5A1F" bindchange="onToggle" />
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{empty}}" class="empty">
+      <view class="empty-title">{{keyword ? '没有匹配的商品' : '仓库还是空的'}}</view>
+      <view class="empty-desc">商品加进来之后，这里能看到库存、做入库和盘点</view>
+      <view class="empty-actions">
+        <view wx:if="{{canCreate}}" class="btn btn-primary" bindtap="goAddGoods">添加商品</view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view wx:if="{{batchMode && canShelf}}" class="batchbar">
+    <view class="bb-left" bindtap="toggleAll">全选 {{selectedCount}}/{{list.length}}</view>
+    <view class="bb-btn ghost" bindtap="batchOff">下架</view>
+    <view class="bb-btn primary" bindtap="batchOn">上架</view>
+  </view>
+</view>

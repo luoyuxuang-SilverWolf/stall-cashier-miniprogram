@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="summary-card status-{{summary.status}}">
+    <view class="summary-top">
+      <view>
+        <view class="summary-title">{{running ? '正在检查小程序' : summary.title}}</view>
+        <view class="summary-sub">
+          {{running ? currentName : modeLabel + ' · ' + checkedAtText}}
+        </view>
+      </view>
+      <view class="summary-icon">{{running ? '…' : summary.fail ? '!' : summary.warn ? 'i' : '✓'}}</view>
+    </view>
+
+    <view class="progress-track" wx:if="{{running}}">
+      <view class="progress-value" style="width: {{progress}}%;"></view>
+    </view>
+    <view class="progress-text" wx:if="{{running}}">{{completed}} / {{total || '—'}}</view>
+
+    <view class="counts" wx:if="{{!running && hasResult}}">
+      <view class="count-item pass"><text class="count-num">{{summary.pass}}</text><text>通过</text></view>
+      <view class="count-item warn"><text class="count-num">{{summary.warn}}</text><text>提醒</text></view>
+      <view class="count-item fail"><text class="count-num">{{summary.fail}}</text><text>异常</text></view>
+      <view class="count-item skip"><text class="count-num">{{summary.skip}}</text><text>跳过</text></view>
+    </view>
+  </view>
+
+  <view class="safe-note">
+    <text wx:if="{{scopeText}}" class="scope-text">{{scopeText}}</text>
+    <text>经营数据全程只读；排障日志只保存在本机，不会创建订单、修改库存或上传收款码。</text>
+  </view>
+
+  <block wx:for="{{groups}}" wx:key="name" wx:for-item="group">
+    <view class="group-card card">
+      <view class="group-head">
+        <text class="group-name">{{group.name}}</text>
+        <text class="status-pill {{group.status}}">{{group.statusText}}</text>
+      </view>
+
+      <view class="check-row" wx:for="{{group.items}}" wx:key="id" wx:for-item="check">
+        <view class="check-mark {{check.status}}">{{check.status === 'pass' ? '✓' : check.status === 'fail' ? '!' : check.status === 'warn' ? 'i' : '—'}}</view>
+        <view class="check-main">
+          <view class="check-title-row">
+            <text class="check-title">{{check.name}}</text>
+            <text class="check-status {{check.status}}">{{check.statusText}}</text>
+          </view>
+          <view class="check-detail">{{check.detail}}</view>
+          <view class="check-suggestion" wx:if="{{check.suggestion}}">建议：{{check.suggestion}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="actions" wx:if="{{hasResult}}">
+    <view class="btn btn-primary" bindtap="runDiagnostics" hover-class="btn-hover">重新检测</view>
+    <view class="btn btn-ghost" bindtap="copyReport" hover-class="btn-hover">复制诊断报告</view>
+    <view class="btn btn-ghost" bindtap="exportLocalLog" hover-class="btn-hover">{{exportingLog ? '正在导出…' : '导出本地日志'}}</view>
+    <view wx:if="{{canFullAudit}}" class="btn btn-ghost" bindtap="runFullAudit" hover-class="btn-hover">{{auditRunning ? '正在全量对账…' : '全量核对订单与库存流水'}}</view>
+  </view>
+  <view class="report-note" wx:if="{{auditText}}">{{auditText}}</view>
+
+  <view class="report-note" wx:if="{{hasResult}}">
+    本机日志只记录操作阶段、订单号和错误代码；发送前请自行确认文件内容 · {{version}}
+  </view>
+  <view class="bottom-space"></view>
+</view>

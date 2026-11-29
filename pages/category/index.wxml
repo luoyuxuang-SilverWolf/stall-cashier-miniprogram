@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="hint">收银台顶部的分类顺序，就是这里的排列顺序。</view>
+
+  <view class="list">
+    <view class="row" wx:for="{{list}}" wx:key="id">
+      <view class="move">
+        <view
+          class="arrow-btn {{item.isFirst ? 'off' : ''}}"
+          data-id="{{item.id}}"
+          data-dir="-1"
+          bindtap="onMove"
+        >↑</view>
+        <view
+          class="arrow-btn {{item.isLast ? 'off' : ''}}"
+          data-id="{{item.id}}"
+          data-dir="1"
+          bindtap="onMove"
+        >↓</view>
+      </view>
+
+      <view class="main">
+        <view class="name">{{item.name}}</view>
+        <view class="sub">{{item.count}} 个商品</view>
+        <view class="sub" wx:if="{{item.syncError}}">{{item.syncError}}</view>
+      </view>
+
+      <view class="acts">
+        <text
+          class="act"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="onRename"
+        >改名</text>
+        <text
+          wx:if="{{item.canDelete}}"
+          class="act danger"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          data-count="{{item.count}}"
+          bindtap="onDelete"
+        >删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{empty}}" class="empty">
+    <view class="empty-title">还没有分类</view>
+    <view class="empty-desc">新建一个，收银台就会多一个分类 Tab</view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="footer-bar">
+    <view class="btn btn-primary" bindtap="onAdd">＋ 新建分类</view>
+  </view>
+</view>

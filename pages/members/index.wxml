@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="hint">一个摊位最多 10 人。店长可以分别设置每名店员的商品与库存权限；店员仍只能查看自己的订单明细。</view>
+
+  <view class="card list" wx:if="{{list.length}}">
+    <block wx:for="{{list}}" wx:key="id">
+    <view class="row">
+      <view class="avatar">{{item.avatarChar}}</view>
+      <view class="main">
+        <view class="name">{{item.name || '未命名成员'}}</view>
+        <view class="sub">{{item.roleName}}</view>
+      </view>
+      <text
+        wx:if="{{item.role !== 'owner'}}"
+        class="remove"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        bindtap="onRemove"
+      >移除</text>
+      <text wx:if="{{item.role !== 'owner'}}" class="permission-link"
+        data-id="{{item.id}}" bindtap="onEditPermissions">权限</text>
+    </view>
+    <view wx:if="{{item.role !== 'owner' && editingId === item.id}}" class="permission-panel">
+      <view class="permission-group" wx:for="{{permissionGroups}}" wx:for-item="group" wx:key="title">
+        <view class="permission-title">{{group.title}}</view>
+        <view class="permission-row" wx:for="{{group.items}}" wx:for-item="permission" wx:key="key">
+          <view class="permission-copy">
+            <view>{{permission.name}}</view>
+            <view wx:if="{{permission.hint}}" class="sub">{{permission.hint}}</view>
+          </view>
+          <switch checked="{{item.permissions[permission.key]}}" color="#FF5A1F"
+            disabled="{{savingId !== ''}}" data-id="{{item.id}}" data-key="{{permission.key}}"
+            bindchange="onTogglePermission" />
+        </view>
+      </view>
+    </view>
+    </block>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !list.length}}">
+    <view class="empty-title">还没有成员</view>
+  </view>
+</view>

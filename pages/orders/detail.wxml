@@ -1,0 +1,101 @@
+<view class="page" wx:if="{{exists}}">
+  <view class="card head">
+    <view class="row between">
+      <text class="amount num">¥{{order.receivableText}}</text>
+      <text class="tag {{order.isVoid ? 'tag-red' : 'tag-green'}}">{{order.statusText}}</text>
+    </view>
+    <view class="meta">{{order.no}} · {{order.timeText}} · {{order.payName}}</view>
+    <view class="meta" wx:if="{{order.operatorName}}">收银员：{{order.operatorName}}</view>
+    <view class="meta" wx:if="{{order.isVoid && order.voidReason}}">撤单原因：{{order.voidReason}}</view>
+  </view>
+
+  <view class="card" wx:if="{{order.isCredit}}">
+    <view class="card-title">赊账</view>
+    <view class="row between line">
+      <text class="muted">姓名</text>
+      <text>{{order.creditName || '未填写'}}</text>
+    </view>
+    <view class="row between line" wx:if="{{order.creditPhone}}">
+      <text class="muted">手机号</text>
+      <text class="phone-link" bindtap="callPhone">{{order.creditPhone}} · 拨号</text>
+    </view>
+    <view class="row between line">
+      <text class="muted">状态</text>
+      <text class="{{order.settled ? 'ok' : 'warn'}}">{{order.settled ? '已结清' : '未收'}}</text>
+    </view>
+
+    <view wx:if="{{!order.isVoid}}" class="settle-btn {{order.settled ? 'ghost' : ''}}" bindtap="onSettle">
+      {{order.settled ? '撤销结清' : '标记已结清'}}
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">商品明细</view>
+    <view class="item" wx:for="{{order.items}}" wx:key="key">
+      <view class="item-main">
+        <view class="item-name">
+          <text>{{item.name}}</text>
+          <text wx:if="{{item.discountLabel}}" class="tag">{{item.discountLabel}}</text>
+          <text wx:if="{{item.priceOverrideLabel}}" class="tag tag-gray">{{item.priceOverrideLabel}}</text>
+        </view>
+        <view class="item-sub">¥{{item.priceText}} × {{item.qtyText}}</view>
+      </view>
+      <text class="item-amount num">¥{{item.amountText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between line">
+      <text class="muted">原价合计</text>
+      <text class="num">¥{{order.originalText}}</text>
+    </view>
+    <view class="row between line" wx:if="{{order.hasItemDiscount}}">
+      <text class="muted">单品优惠</text>
+      <text class="num accent">-¥{{order.itemDiscountText}}</text>
+    </view>
+    <view class="row between line" wx:if="{{order.hasOrderDiscount}}">
+      <text class="muted">整单优惠</text>
+      <text class="num accent">-¥{{order.orderDiscountText}}</text>
+    </view>
+    <view class="row between line" wx:if="{{order.hasRoundOff}}">
+      <text class="muted">抹零</text>
+      <text class="num accent">{{order.roundOffSign}}¥{{order.roundOffText}}</text>
+    </view>
+    <view class="row between line total">
+      <text class="bold">应收</text>
+      <text class="num bold">¥{{order.receivableText}}</text>
+    </view>
+    <view class="row between line" wx:if="{{order.changeText}}">
+      <text class="muted">实收 / 找零</text>
+      <text class="num">¥{{order.paidText}} / ¥{{order.changeText}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{canViewCost}}">
+    <view class="card-title">成本与毛利</view>
+    <view class="row between line">
+      <text class="muted">成本</text>
+      <text class="num">{{order.costText}}</text>
+    </view>
+    <view class="row between line">
+      <text class="muted">毛利</text>
+      <text class="num accent">{{order.profitText}}</text>
+    </view>
+    <view class="row between line">
+      <text class="muted">毛利率</text>
+      <text class="num">{{order.rateText}}</text>
+    </view>
+    <view wx:if="{{!order.hasCost}}" class="hint">有商品未设置成本价，毛利无法计算</view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="footer-bar" wx:if="{{!order.isVoid}}">
+    <view class="btn btn-danger" bindtap="onVoid">撤销这笔订单</view>
+  </view>
+</view>
+
+<view wx:if="{{!exists}}" class="empty">
+  <view class="empty-title">订单不存在</view>
+  <view class="empty-desc">可能已被删除</view>
+</view>

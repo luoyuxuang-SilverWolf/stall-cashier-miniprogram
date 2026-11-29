@@ -1,0 +1,223 @@
+.page {
+  min-height: 100vh;
+  padding: 16rpx 24rpx 0;
+}
+
+.periods {
+  display: flex;
+  background: var(--card);
+  border-radius: 999rpx;
+  padding: 6rpx;
+}
+
+.period {
+  flex: 1;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.period.on {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero {
+  margin-top: 20rpx;
+}
+
+.hero-label {
+  font-size: 25rpx;
+  color: var(--text-2);
+}
+
+.hero-amount {
+  margin-top: 6rpx;
+  font-size: 64rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.15;
+}
+
+.hero-grid {
+  display: flex;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.hero-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-num {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.hero-cap {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.accent {
+  color: var(--primary);
+}
+
+.hint {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.card-extra {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+/* 柱状图 */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  height: 220rpx;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: 36rpx;
+  border-radius: 8rpx 8rpx 4rpx 4rpx;
+  background: linear-gradient(180deg, #ff8a3d, #ff5a1f);
+  min-height: 6rpx;
+}
+
+.bar-label {
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  color: var(--text-3);
+}
+
+/* 支付方式 */
+.pay-row {
+  margin-bottom: 20rpx;
+}
+
+.pay-row:last-child {
+  margin-bottom: 0;
+}
+
+.pay-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.pay-name {
+  font-size: 26rpx;
+}
+
+.pay-amount {
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.pay-track {
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.pay-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: var(--primary);
+}
+
+/* 排行 */
+.top-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.top-row:last-child {
+  margin-bottom: 0;
+}
+
+.top-name {
+  width: 150rpx;
+  flex: none;
+  font-size: 26rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-track {
+  flex: 1;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.top-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #ffb37a, #ff5a1f);
+}
+
+.top-qty {
+  width: 110rpx;
+  flex: none;
+  text-align: right;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.foot-note {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.bottom-space {
+  height: 40rpx;
+}

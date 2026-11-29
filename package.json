@@ -1,0 +1,9 @@
+{
+  "name": "stall-cashier-miniprogram",
+  "private": true,
+  "version": "0.9.5",
+  "scripts": {
+    "test": "node tests/run.js",
+    "check": "node tests/run.js"
+  }
+}

@@ -1,0 +1,9 @@
+@import "./common.wxss";
+.ranking { margin-right: 14rpx; color: var(--primary); font-weight: 700; }
+.offer { font-size: 31rpx; font-weight: 600; overflow-wrap: anywhere; }
+.card > .row { align-items: flex-start; }
+.card > .row > view { min-width: 0; flex: 1; }
+.card > .row > .pill { flex: none; }
+.metric { flex-direction: column; gap: 4rpx; padding: 14rpx 0; border-bottom: 1rpx solid var(--line); }
+.metric .value { text-align: left; font-size: 29rpx; }
+.empty { margin-top: 20rpx; border-radius: 24rpx; background: var(--card); }

@@ -1,0 +1,98 @@
+.page {
+  min-height: 100vh;
+  padding: 60rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 32rpx;
+}
+
+.title {
+  margin-top: 24rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+  line-height: 1.7;
+  text-align: center;
+}
+
+.avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 56rpx;
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 40rpx;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-img {
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.avatar-ph {
+  font-size: 62rpx;
+  font-weight: 700;
+  color: #9aa1ac;
+  line-height: 1;
+}
+
+.avatar-tip {
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.card {
+  margin-top: 40rpx;
+}
+
+.name-rule {
+  padding: 14rpx 4rpx 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.hint {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+.footer-bar {
+  margin-top: auto;
+  padding-top: 60rpx;
+  background: transparent;
+  border-top: none;
+}

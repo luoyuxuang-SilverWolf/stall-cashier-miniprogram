@@ -1,0 +1,235 @@
+<view class="layout">
+  <scroll-view scroll-y class="body">
+    <view class="amount-card">
+      <view class="amount-label">应收</view>
+      <view class="amount num"><text class="yen">¥</text>{{receivableText}}</view>
+      <view class="amount-sub">{{itemCount}} 件商品</view>
+    </view>
+
+    <view class="card">
+      <view class="row between line">
+        <text class="muted">原价合计</text>
+        <text class="num">¥{{originalText}}</text>
+      </view>
+      <view class="row between line" wx:if="{{itemDiscountFen > 0}}">
+        <text class="muted">单品优惠</text>
+        <text class="num accent">-¥{{itemDiscountText}}</text>
+      </view>
+      <view class="row between line" wx:if="{{orderDiscountText !== '0.00'}}">
+        <text class="muted">整单优惠</text>
+        <text class="num accent">-¥{{orderDiscountText}}</text>
+      </view>
+      <view class="row between line" wx:if="{{roundOffFen !== 0}}">
+        <text class="muted">抹零</text>
+        <text class="num accent">{{roundOffFen > 0 ? '-' : '+'}}¥{{roundOffText}}</text>
+      </view>
+      <view class="row between line total">
+        <text class="bold">应收</text>
+        <text class="num bold">¥{{receivableText}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">整单优惠</text>
+        <text class="card-extra" wx:if="{{orderDiscountText !== '0.00'}}">-¥{{orderDiscountText}}</text>
+      </view>
+      <view class="chips">
+        <view class="chip {{discountChip === 'none' ? 'on' : ''}}" data-chip="none" bindtap="onPickDiscount">不打折</view>
+        <view class="chip {{discountChip === 'p90' ? 'on' : ''}}" data-chip="p90" bindtap="onPickDiscount">9 折</view>
+        <view class="chip {{discountChip === 'p80' ? 'on' : ''}}" data-chip="p80" bindtap="onPickDiscount">8 折</view>
+        <view class="chip {{discountChip === 'p70' ? 'on' : ''}}" data-chip="p70" bindtap="onPickDiscount">7 折</view>
+        <view class="chip {{discountChip === 'custom' ? 'on' : ''}}" data-chip="custom" bindtap="onPickDiscount">自定义</view>
+        <view class="chip {{discountChip === 'manual' ? 'on' : ''}}" data-chip="manual" bindtap="onPickDiscount">改总价</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">抹零</text>
+        <text class="card-extra" wx:if="{{roundOffFen !== 0}}">{{roundOffFen > 0 ? '-' : '+'}}¥{{roundOffText}}</text>
+      </view>
+      <view class="chips">
+        <view
+          class="chip {{roundOffRule === item.key ? 'on' : ''}}"
+          wx:for="{{roundOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onPickRound"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">收款方式</text>
+      </view>
+      <view class="pays">
+        <view
+          class="pay {{payMethod === item.key ? 'on' : ''}}"
+          wx:for="{{payOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onPickPay"
+        >{{item.name}}</view>
+      </view>
+
+      <view wx:if="{{isCash}}" class="cash">
+        <view class="cash-row">
+          <text class="muted">顾客给了</text>
+          <view class="cash-input-box">
+            <text class="yen">¥</text>
+            <input
+              class="cash-input num"
+              type="digit"
+              value="{{paidText}}"
+              placeholder="0"
+              placeholder-class="ph"
+              bindinput="onPaidInput"
+            />
+          </view>
+        </view>
+
+        <view class="quick">
+          <view
+            class="quick-btn"
+            wx:for="{{quickAmounts}}"
+            wx:key="fen"
+            data-fen="{{item.fen}}"
+            bindtap="onQuickCash"
+          >{{item.text}}</view>
+        </view>
+
+        <view wx:if="{{changeText}}" class="change {{changeNegative ? 'neg' : ''}}">
+          <text class="change-label">{{changeNegative ? '还差' : '找零'}}</text>
+          <text class="change-amount num">¥{{changeText}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{payMethod === 'credit'}}" class="credit">
+        <view class="credit-row">
+          <text class="credit-label">姓名<text class="req">*</text></text>
+          <input
+            class="credit-input"
+            value="{{creditName}}"
+            placeholder="怎么称呼这位顾客"
+            placeholder-class="ph"
+            maxlength="12"
+            bindinput="onCreditName"
+          />
+        </view>
+
+        <view class="credit-row">
+          <text class="credit-label">手机号</text>
+          <input
+            class="credit-input num"
+            type="number"
+            maxlength="11"
+            value="{{creditPhone}}"
+            placeholder="选填，方便以后催款"
+            placeholder-class="ph"
+            bindinput="onCreditPhone"
+          />
+        </view>
+
+        <view wx:if="{{debtors.length}}" class="debtors">
+          <text class="debtors-title">最近赊过账</text>
+          <view class="debtor-chips">
+            <view
+              class="debtor-chip"
+              wx:for="{{debtors}}"
+              wx:key="key"
+              data-index="{{index}}"
+              bindtap="pickDebtor"
+            >{{item.name}}<text wx:if="{{item.unsettled}}" class="dot">未收</text></view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{qrMethod && qrSrc}}" class="qr-hint">确认收款后会弹出收款码，顾客付完再点「顾客已付款」</view>
+      <view wx:if="{{qrMethod && !qrSrc}}" class="qr-hint warn">还没上传{{payMethod === 'alipay' ? '支付宝' : '微信'}}收款码，确认时不会亮码</view>
+    </view>
+
+    <view class="card">
+      <view class="row between" bindtap="toggleDetail">
+        <text class="muted">商品明细（{{itemCount}} 件）</text>
+        <text class="dim small">{{detailShow ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{detailShow}}" class="detail">
+        <view class="detail-row" wx:for="{{items}}" wx:key="key">
+          <view class="detail-name">
+            <text>{{item.name}}</text>
+            <text wx:if="{{item.discountLabel}}" class="tag">{{item.discountLabel}}</text>
+          </view>
+          <text class="dim detail-qty">¥{{item.priceText}} × {{item.qty}}</text>
+          <text class="num detail-amount">¥{{item.amountText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row between" bindtap="toggleProfit">
+        <text class="muted">成本与毛利</text>
+        <text class="dim small">{{profitShow ? '收起' : '显示'}}</text>
+      </view>
+      <view wx:if="{{profitShow}}" class="profit-box">
+        <view class="row between line">
+          <text class="muted">成本</text>
+          <text class="num">¥{{costText}}</text>
+        </view>
+        <view class="row between line">
+          <text class="muted">预计毛利</text>
+          <text class="num accent">¥{{profitText}}</text>
+        </view>
+        <view wx:if="{{missingCost}}" class="hint">有商品未填成本价，毛利无法准确计算</view>
+      </view>
+      <view wx:if="{{!profitShow}}" class="hint">成本已隐藏，可点击显示或在设置中修改默认状态</view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="footer">
+    <view class="footer-left">
+      <view class="footer-amount num">¥{{receivableText}}</view>
+      <view class="footer-sub">{{payMethod === 'cash' ? '现金收款' : '确认后自动记账'}}</view>
+    </view>
+    <view class="footer-btn {{submitting ? 'disabled' : ''}}" bindtap="onConfirm">确认收款</view>
+  </view>
+</view>
+
+<view wx:if="{{popupShow}}" class="modal" bindtap="onPopupClose">
+  <view class="modal-box" catchtap="noop">
+    <view class="modal-title">{{popupTitle}}</view>
+    <view class="modal-input-row">
+      <input
+        class="modal-input num {{popupCompact ? 'compact' : ''}}"
+        type="digit"
+        value="{{popupInput}}"
+        maxlength="12"
+        cursor-spacing="24"
+        focus
+        bindinput="onPopupInput"
+      />
+      <text class="modal-suffix">{{popupSuffix}}</text>
+    </view>
+    <view class="modal-actions">
+      <view class="modal-btn ghost" bindtap="onPopupClose">取消</view>
+      <view class="modal-btn primary" bindtap="onPopupConfirm">确定</view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{qrShow}}" class="qr-overlay" catchtouchmove="noop">
+  <view class="qr-box">
+    <view class="qr-title">{{payMethod === 'alipay' ? '支付宝' : '微信'}}收款</view>
+    <image class="qr-img" src="{{qrSrc}}" mode="aspectFit"></image>
+    <view class="qr-amount num">¥{{receivableText}}</view>
+    <view class="qr-tip">{{holdActive ? '多人版 · 云端库存锁已确认（5 分钟）' : '单人版 · 本机结算'}}，请顾客扫码付款；付完再点下面的「顾客已付款」</view>
+
+    <view class="qr-actions">
+      <view class="qa-ghost" bindtap="onQrCancel">返回</view>
+      <view class="qa-primary" bindtap="onQrPaid">顾客已付款</view>
+    </view>
+  </view>
+</view>

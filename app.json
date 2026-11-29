@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/cashier/index",
+    "pages/orders/list",
+    "pages/warehouse/index",
+    "pages/mine/index",
+    "pages/login/index",
+    "pages/settings/index",
+    "pages/help/index",
+    "pages/category/index",
+    "pages/about/index",
+    "pages/diagnostics/index",
+    "pages/checkout/index",
+    "pages/success/index",
+    "pages/goods/edit",
+    "pages/orders/detail",
+    "pages/warehouse/stock",
+    "pages/warehouse/logs",
+    "pages/warehouse/stats",
+    "pages/members/index",
+    "pages/procurement/index",
+    "pages/procurement/edit",
+    "pages/procurement/quote",
+    "pages/procurement/compare"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "@navBg",
+    "navigationBarTitleText": "摆摊收银",
+    "navigationBarTextStyle": "@navText",
+    "backgroundColor": "@windowBg",
+    "backgroundColorTop": "@windowBg",
+    "backgroundColorBottom": "@windowBg",
+    "backgroundTextStyle": "@pullText",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "color": "@tabText",
+    "selectedColor": "@tabSelected",
+    "backgroundColor": "@tabBg",
+    "borderStyle": "@tabBorder",
+    "list": [
+      {
+        "pagePath": "pages/cashier/index",
+        "text": "收银"
+      },
+      {
+        "pagePath": "pages/orders/list",
+        "text": "账本"
+      },
+      {
+        "pagePath": "pages/warehouse/index",
+        "text": "仓库"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

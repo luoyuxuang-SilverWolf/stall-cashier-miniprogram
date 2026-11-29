@@ -1,0 +1,92 @@
+.page {
+  min-height: 100vh;
+  padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  padding: 60rpx 0 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.check {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 68rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-title {
+  margin-top: 24rpx;
+  font-size: 30rpx;
+  color: var(--text-2);
+}
+
+.hero-amount {
+  margin-top: 12rpx;
+  font-size: 96rpx;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1rpx;
+}
+
+.yen {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-right: 4rpx;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.info {
+  margin-top: 20rpx;
+}
+
+.line {
+  padding: 16rpx 0;
+  font-size: 28rpx;
+}
+
+.line:first-child {
+  padding-top: 0;
+}
+
+.line:last-child {
+  padding-bottom: 0;
+}
+
+.change {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.accent {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tip {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: 60rpx;
+}

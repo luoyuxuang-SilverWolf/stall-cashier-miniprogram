@@ -1,0 +1,113 @@
+<view class="page">
+  <view wx:if="{{picked}}">
+    <view class="card target">
+      <view class="target-name">{{picked.name}}</view>
+      <view class="target-sub">
+        当前库存 {{picked.stockText}} {{picked.unit}} · 均价 {{picked.costKnown ? '¥' + picked.avgText : '—'}} · 库存金额 {{picked.costKnown ? '¥' + picked.valueText : '—'}}
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="field" wx:if="{{mode !== 'revalue'}}">
+        <text class="field-label">{{mode === 'count' ? '实际库存' : '入库数量'}}</text>
+        <input
+          class="field-input num"
+          type="number"
+          value="{{qtyText}}"
+          placeholder="0"
+          placeholder-class="input-placeholder"
+          focus
+          bindinput="onQtyInput"
+        />
+        <text class="unit">{{picked.unit}}</text>
+      </view>
+
+      <view class="field" wx:if="{{mode === 'restock'}}">
+        <text class="field-label">进货单价</text>
+        <view class="money-wrap">
+          <text class="money-sign">¥</text>
+          <input
+            class="field-input num"
+            type="digit"
+            value="{{priceText}}"
+            placeholder="0.00"
+            placeholder-class="input-placeholder"
+            bindinput="onPriceInput"
+          />
+        </view>
+      </view>
+
+      <view class="field" wx:if="{{mode === 'revalue'}}">
+        <text class="field-label">库存总成本</text>
+        <view class="money-wrap">
+          <text class="money-sign">¥</text>
+          <input
+            class="field-input num"
+            type="digit"
+            value="{{valueText}}"
+            placeholder="0.00"
+            placeholder-class="input-placeholder"
+            bindinput="onValueInput"
+          />
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">{{mode === 'revalue' ? '重估原因' : '备注'}}</text>
+        <input
+          class="field-input"
+          value="{{remark}}"
+          placeholder="{{mode === 'revalue' ? '必填，例如：核对进货单' : '选填'}}"
+          placeholder-class="input-placeholder"
+          maxlength="20"
+          bindinput="onRemark"
+        />
+      </view>
+    </view>
+
+    <view class="preview" wx:if="{{previewText}}">
+      <view class="pv-main">{{previewText}}</view>
+      <view class="pv-sub">{{previewSub}}</view>
+    </view>
+
+    <view class="actions">
+      <view class="btn btn-ghost back {{submitting ? 'btn-disabled' : ''}}" bindtap="goBack">返回</view>
+      <view class="btn btn-primary go {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit">{{submitting ? '提交中…' : submitText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!picked}}">
+    <view class="search-box">
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索商品"
+        placeholder-class="ph"
+        bindinput="onSearch"
+      />
+    </view>
+
+    <view class="hint">选一个商品，{{mode === 'count' ? '输入实际数量来校正库存' : mode === 'revalue' ? '修正库存总成本，不改变数量' : '录入这次进了多少货'}}</view>
+
+    <view class="list">
+      <view class="row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onPick">
+        <view class="row-main">
+          <text class="row-name">{{item.name}}</text>
+          <text class="row-sub">库存 {{item.stockText}}{{item.unit}} · 均价 ¥{{item.costText}}</text>
+        </view>
+        <text
+          wx:if="{{mode === 'restock'}}"
+          class="row-edit"
+          data-id="{{item.id}}"
+          catchtap="onEdit"
+        >编辑</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!list.length}}" class="empty">
+      <view class="empty-title">还没有商品</view>
+      <view class="empty-desc">回仓库点「新建商品」</view>
+    </view>
+  </view>
+</view>

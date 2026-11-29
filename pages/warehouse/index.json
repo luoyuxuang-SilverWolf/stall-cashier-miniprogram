@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "仓库",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "@pullText",
+  "usingComponents": {}
+}

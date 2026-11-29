@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="head">
+    <image class="logo" src="/assets/logo.png" mode="aspectFit"></image>
+    <view class="title">摆摊收银台</view>
+    <view class="sub">不需要手机号和密码，你的微信就是账号</view>
+    <view class="sub">设置一个称呼，方便在账本里分清是谁收的钱</view>
+  </view>
+
+  <view class="avatar-wrap">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image wx:if="{{avatar}}" class="avatar-img" src="{{avatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-ph">{{avatarChar}}</view>
+    </button>
+    <view class="avatar-tip">{{avatar ? '换头像' : '选头像'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="field-label">称呼</text>
+      <input
+        class="field-input"
+        type="nickname"
+        value="{{nick}}"
+        placeholder="比如：小王"
+        placeholder-class="input-placeholder"
+        maxlength="12"
+        bindinput="onNickInput"
+      />
+    </view>
+    <view class="name-rule">仅支持中文、英文字母和数字；同一摊位内不能重名</view>
+  </view>
+
+  <view wx:if="{{hint}}" class="hint">{{hint}}</view>
+
+  <view class="footer-bar">
+    <view class="btn btn-primary {{saving ? 'btn-disabled' : ''}}" bindtap="onSave">
+      {{saving ? '保存中…' : (isEdit ? '保存' : '登录')}}
+    </view>
+  </view>
+</view>

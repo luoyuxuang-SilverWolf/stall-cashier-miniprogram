@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  padding: 16rpx 24rpx 0;
+}
+
+.types {
+  display: flex;
+  background: var(--card);
+  border-radius: 999rpx;
+  padding: 6rpx;
+}
+
+.type {
+  flex: 1;
+  height: 62rpx;
+  border-radius: 31rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25rpx;
+  color: var(--text-2);
+}
+
+.type.on {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.group {
+  margin-top: 24rpx;
+}
+
+.group-head {
+  padding: 0 8rpx 10rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.list {
+  padding: 0 24rpx;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  display: flex;
+  align-items: center;
+}
+
+.name-text {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.item-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.item-right {
+  flex: none;
+  text-align: right;
+}
+
+.delta {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.delta.up {
+  color: var(--success);
+}
+
+.delta.down {
+  color: var(--danger);
+}
+
+.after {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.bottom-space {
+  height: 40rpx;
+}

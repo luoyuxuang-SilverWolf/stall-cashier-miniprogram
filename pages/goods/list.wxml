@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="search-box">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索商品"
+      placeholder-class="ph"
+      bindinput="onSearch"
+    />
+  </view>
+
+  <view class="count">{{total}} 个商品</view>
+
+  <view class="group" wx:for="{{groups}}" wx:key="id">
+    <view class="group-head">{{item.name}}</view>
+    <view class="card list">
+      <view class="item" wx:for="{{item.items}}" wx:for-item="g" wx:key="id" data-id="{{g.id}}" bindtap="goEdit">
+        <view class="item-main">
+          <view class="item-name">
+            <text>{{g.name}}</text>
+            <text wx:if="{{g.favorite}}" class="tag">常用</text>
+            <text wx:if="{{!g.onShelf}}" class="tag tag-gray">已下架</text>
+            <text wx:if="{{g.low}}" class="tag tag-red">缺货</text>
+          </view>
+          <view class="item-sub">
+            售价 ¥{{g.priceText}}<text wx:if="{{canViewCost}}"> · {{g.hasCost ? '成本 ¥' + g.costText : g.costText}}</text><text wx:if="{{g.stockEnabled}}"> · 库存 {{g.stockText}}{{g.unit}}</text>
+          </view>
+        </view>
+        <text wx:if="{{canManage}}" class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{empty}}" class="empty">
+    <view class="empty-title">{{keyword ? '没有匹配的商品' : '还没有商品'}}</view>
+    <view class="empty-desc">商品加进来之后，收银台点一下就能算账</view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view wx:if="{{canCreate}}" class="footer-bar">
+    <view class="btn btn-primary" bindtap="addGoods">＋ 添加商品</view>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+<view class="page">
+  <view class="section-title">收款码</view>
+  <view class="card">
+    <view class="qr-row">
+      <view class="qr-item">
+        <view class="qr-box" bindtap="pickQr" data-which="wechat">
+          <image wx:if="{{qrWechat}}" class="qr-img" src="{{qrWechat}}" mode="aspectFit" data-src="{{qrWechat}}" catchtap="previewQr"></image>
+          <text wx:if="{{!qrWechat}}" class="qr-add">＋</text>
+        </view>
+        <text class="qr-label">微信收款码</text>
+        <text wx:if="{{qrWechat && qrCanEdit}}" class="qr-del" bindtap="clearQr" data-which="wechat">删除</text>
+      </view>
+
+      <view class="qr-item">
+        <view class="qr-box" bindtap="pickQr" data-which="alipay">
+          <image wx:if="{{qrAlipay}}" class="qr-img" src="{{qrAlipay}}" mode="aspectFit" data-src="{{qrAlipay}}" catchtap="previewQr"></image>
+          <text wx:if="{{!qrAlipay}}" class="qr-add">＋</text>
+        </view>
+        <text class="qr-label">支付宝收款码</text>
+        <text wx:if="{{qrAlipay && qrCanEdit}}" class="qr-del" bindtap="clearQr" data-which="alipay">删除</text>
+      </view>
+    </view>
+    <view class="field qr-sync" wx:if="{{isTeam}}">
+      <view class="field-label">同步店主收款码至店员</view>
+      <switch
+        checked="{{syncOwnerPaymentQr}}"
+        disabled="{{!canManage}}"
+        color="#FF5A1F"
+        bindchange="onQrSyncChange"
+      />
+    </view>
+    <view class="hint">{{qrModeHint}}小程序不会经手这笔钱。</view>
+  </view>
+
+  <view class="section-title">收银偏好</view>
+  <view class="card">
+    <view class="field">
+      <text class="field-label">震动反馈</text>
+      <switch checked="{{vibrate}}" color="#FF5A1F" bindchange="onVibrate" />
+    </view>
+    <view class="field">
+      <text class="field-label">同商品合并</text>
+      <switch checked="{{mergeSame}}" color="#FF5A1F" bindchange="onMerge" />
+    </view>
+    <view class="field">
+      <view class="preference-copy">
+        <view class="field-label">结算页展开成本毛利</view>
+        <view class="hint reset-hint">默认关闭，仅影响当前设备</view>
+      </view>
+      <switch checked="{{checkoutProfitExpanded}}" color="#FF5A1F" bindchange="onCheckoutProfitExpanded" />
+    </view>
+    <view class="field" wx:if="{{!isTeam}}">
+      <text class="field-label">允许卖超库存</text>
+      <switch checked="{{allowNegativeStock}}" color="#FF5A1F" bindchange="onOversell" />
+    </view>
+    <view class="field" wx:if="{{isTeam}}">
+      <text class="field-label">超卖设置</text>
+      <text class="field-value dim">多人版固定禁止</text>
+    </view>
+    <picker mode="selector" range="{{roundOptions}}" range-key="name" value="{{roundIndex}}" bindchange="onRoundChange">
+      <view class="field">
+        <text class="field-label">默认抹零</text>
+        <text class="field-value dim">{{roundOptions[roundIndex].name}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view wx:if="{{canManage || canManageCategory}}" class="section-title">商品与分类</view>
+  <view wx:if="{{canManage || canManageCategory}}" class="card">
+    <view class="field" wx:if="{{isTeam && canManage}}" bindtap="goMembers">
+      <text class="field-label">店员权限</text>
+      <text class="field-value dim">分别设置每名店员</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="field" wx:if="{{canManageCategory}}" bindtap="goCategory">
+      <text class="field-label">分类管理</text>
+      <text class="field-value dim">{{catCount}} 个分类</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section-title">数据</view>
+  <view class="card">
+    <view class="field">
+      <text class="field-label">商品数量</text>
+      <text class="field-value dim">{{goodsCount}} 个</text>
+    </view>
+    <view class="field">
+      <text class="field-label">占用空间</text>
+      <text class="field-value dim">{{storageText}}</text>
+    </view>
+    <view class="field" wx:if="{{!isTeam}}" bindtap="loadDemo">
+      <text class="field-label">添加示例商品</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="field" bindtap="goDiagnostics">
+      <text class="field-label">小程序自检</text>
+      <text class="field-value dim">金额、数据、库存、多人服务与环境</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="field" wx:if="{{isTeam && canManage}}" bindtap="migrateCreditData">
+      <text class="field-label">加密旧赊账资料</text>
+      <text class="field-value dim">{{migratingCredit ? '处理中…' : '仅店长操作一次'}}</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="field" wx:if="{{!isTeam}}" bindtap="resetAll">
+      <text class="field-label danger">清空所有数据</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="field" wx:if="{{isTeam && canManage}}" bindtap="clearTeamBusinessData">
+      <view>
+        <view class="field-label danger">{{clearingBusiness ? '正在清除经营数据…' : '清除全部经营数据'}}</view>
+        <view class="hint reset-hint">保留摊位、成员、邀请码和收款设置</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="hint center">
+    <view>{{isTeam ? '多人版数据来自共享云端，本机保留缓存' : '单人版数据只保存在这台手机上'}}</view>
+    <view>版本 {{version}}</view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

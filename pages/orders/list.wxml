@@ -1,0 +1,385 @@
+<view class="page">
+  <view class="overview {{showStoreTurnover ? 'with-store' : ''}}">
+    <view class="ov-primary">
+      <view class="ov-primary-left">
+        <view class="ov-label">{{isOwnerStorePrimary ? '全店今日流水' : (showStoreTurnover ? '我的流水' : '今日流水')}}</view>
+        <view wx:if="{{isOwnerStorePrimary ? storeTodayTurnover.state === 'ready' : todayState === 'ready'}}" class="ov-amount num">¥{{isOwnerStorePrimary ? storeTodayTurnover.amountText : today.sumText}}</view>
+        <view wx:elif="{{isOwnerStorePrimary ? storeTodayTurnover.state === 'loading' : todayState === 'loading'}}" class="primary-turnover-status">正在读取…</view>
+        <view wx:else class="primary-turnover-status">{{showStoreTurnover && isOwnerStorePrimary ? '全店数据暂不可用' : '我的数据暂不可用'}}</view>
+      </view>
+      <view wx:if="{{showStoreTurnover}}" class="store-turnover store-turnover-light">
+        <text class="store-turnover-label">{{isOwnerStorePrimary ? '我的流水' : '全店今日流水'}}</text>
+        <text wx:if="{{isOwnerStorePrimary && todayState === 'ready'}}" class="store-turnover-value num">¥{{today.sumText}}</text>
+        <text wx:elif="{{isOwnerStorePrimary && todayState === 'loading'}}" class="store-turnover-status">正在读取…</text>
+        <text wx:elif="{{isOwnerStorePrimary}}" class="store-turnover-status">我的数据暂不可用</text>
+        <text wx:elif="{{storeTodayTurnover.state === 'ready'}}" class="store-turnover-value num">¥{{storeTodayTurnover.amountText}}</text>
+        <text wx:elif="{{storeTodayTurnover.state === 'loading'}}" class="store-turnover-status">正在读取…</text>
+        <text wx:else class="store-turnover-status">全店数据暂不可用</text>
+      </view>
+    </view>
+
+    <view class="ov-grid">
+      <view class="ov-item">
+        <text class="ov-n num">{{isOwnerStorePrimary ? (storeTodayTurnover.state === 'ready' ? storeTodayTurnover.countText : '—') : (todayState === 'ready' ? today.countText : '—')}}</text>
+        <text class="ov-c">单数</text>
+      </view>
+      <view class="ov-item">
+        <text class="ov-n num">{{isOwnerStorePrimary ? (storeTodayTurnover.state === 'ready' ? '¥' + storeTodayTurnover.avgText : '—') : (todayState === 'ready' ? '¥' + today.avgText : '—')}}</text>
+        <text class="ov-c">客单价</text>
+      </view>
+      <view class="ov-item">
+        <text class="ov-n num">{{isOwnerStorePrimary ? (storeTodayTurnover.state === 'ready' ? (storeTodayTurnover.missingCost ? '—' : '¥' + storeTodayTurnover.profitText) : '—') : (todayState === 'ready' ? (today.missingCost ? '—' : '¥' + today.profitText) : '—')}}</text>
+        <text class="ov-c">毛利</text>
+      </view>
+    </view>
+    <view wx:if="{{unsettledCount > 0 || unsettledState !== 'ready'}}" class="ov-unsettled" bindtap="showUnsettled">
+      <text class="ov-u-label">{{unsettledState === 'error' ? '未收赊账暂不可用' : (isOwnerStorePrimary ? '全店未收赊账' : '未收赊账')}}</text>
+      <text wx:if="{{unsettledState === 'ready'}}" class="ov-u-amount num">¥{{unsettledText}}</text>
+      <text wx:if="{{unsettledState === 'ready'}}" class="ov-u-count">{{unsettledCount}} 笔 ›</text>
+      <text wx:if="{{unsettledState === 'loading'}}" class="ov-u-count">正在读取…</text>
+    </view>
+
+    <view wx:if="{{isOwnerStorePrimary ? storeTodayTurnover.missingCost : today.missingCost}}" class="ov-hint">有商品成本未知，毛利无法准确计算</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{tab === 'stats' ? 'on' : ''}}" data-tab="stats" bindtap="onTab">统计</view>
+    <view class="tab {{tab === 'orders' ? 'on' : ''}}" data-tab="orders" bindtap="onTab">明细</view>
+  </view>
+
+  <view wx:if="{{tab === 'orders'}}">
+    <view wx:if="{{unsettledOnly}}" class="banner">
+      <text class="banner-text">只显示未收赊账</text>
+      <text class="banner-act" bindtap="clearUnsettled">看全部订单</text>
+    </view>
+    <view wx:if="{{unsettledOnly && unsettledDetailsIncomplete}}" class="banner">
+      <text class="banner-text">较早的未收赊账已超出本机明细缓存，汇总仍包含这些订单</text>
+    </view>
+
+    <view wx:if="{{!unsettledOnly}}" class="ranges">
+      <view
+        class="range {{range === item.key ? 'on' : ''}}"
+        wx:for="{{ranges}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onRange"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="group" wx:for="{{groups}}" wx:key="date">
+      <view class="group-head">
+        <text class="group-label">{{item.label}}</text>
+        <text class="group-sum num">{{showStoreTurnover ? '已加载 ' : ''}}{{item.count}} 单 · ¥{{item.totalText}}</text>
+      </view>
+
+      <view
+        class="order {{o.isVoid ? 'void' : ''}}"
+        wx:for="{{item.items}}"
+        wx:for-item="o"
+        wx:key="id"
+        data-id="{{o.id}}"
+        bindtap="goDetail"
+      >
+        <view class="order-left">
+          <view class="order-time num">{{o.time}}</view>
+          <view class="order-pay">{{o.payName}}</view>
+        </view>
+        <view class="order-mid">
+          <text class="order-count">{{o.count}} 件</text>
+          <text wx:if="{{o.creditName}}" class="order-credit">{{o.creditName}}</text>
+          <text wx:if="{{o.unsettled}}" class="tag tag-red">未收</text>
+          <text wx:if="{{o.settled}}" class="tag tag-green">已结清</text>
+          <text wx:if="{{o.isVoid}}" class="tag tag-red">已撤单</text>
+        </view>
+        <view class="order-amount num">¥{{o.amountText}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{empty && !historyLoading && !historyError && !historyHasMore}}" class="empty">
+      <view class="empty-title">这个时间段还没有订单</view>
+      <view class="empty-desc">完成一单收银后，这里会自动出现记录</view>
+    </view>
+    <view wx:if="{{showStoreTurnover && historyError}}" class="empty" bindtap="retryHistory">{{historyError}} · 点击重试</view>
+    <view wx:if="{{showStoreTurnover && historyLoading}}" class="empty">正在读取历史订单…</view>
+    <view wx:if="{{showStoreTurnover && historyHasMore && !historyLoading}}" class="empty" bindtap="loadMoreHistory">加载更多订单</view>
+  </view>
+
+  <view wx:if="{{tab === 'stats'}}">
+    <view class="periods">
+      <view
+        class="period {{period === item.key ? 'on' : ''}}"
+        wx:for="{{periods}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onPeriod"
+      >{{item.name}}</view>
+    </view>
+
+    <view wx:if="{{period === 'custom'}}" class="custom-range card">
+      <picker mode="date" value="{{customFrom}}" bindchange="onCustomFrom"><view class="custom-date">开始：{{customFrom}} ⌄</view></picker>
+      <picker mode="date" value="{{customTo}}" bindchange="onCustomTo"><view class="custom-date">结束：{{customTo}} ⌄</view></picker>
+      <view class="custom-apply" bindtap="onApplyCustom">查询</view>
+    </view>
+      <view wx:if="{{analyticsState === 'loading'}}" class="card hint">正在核对完整统计…</view>
+    <view wx:elif="{{analyticsState === 'error' || analyticsState === 'incomplete'}}" class="card">
+      <view class="card-title">统计暂不可用</view>
+      <view class="hint">{{analyticsMessage}}</view>
+        <view wx:if="{{analyticsBackfillBusy}}" class="hint">{{analyticsBackfillText}}</view>
+    </view>
+    <view wx:if="{{analyticsState === 'ready' && analyticsView}}" class="card analytics-card">
+      <view class="card-head"><text class="card-title">经营总览 · {{analyticsView.scopeText}}</text><text class="card-extra">{{period === 'custom' ? customFrom + ' 至 ' + customTo : period === 'today' ? '今天' : period === 'week' ? '近 7 天' : '近 30 天'}}</text></view>
+      <view wx:if="{{isOwnerStorePrimary}}" class="analytics-scopes">
+        <view class="analytics-chip {{analyticsScope === 'store' ? 'on' : ''}}" data-scope="store" bindtap="onAnalyticsScope">全店</view>
+        <view class="analytics-chip {{analyticsScope === 'mine' ? 'on' : ''}}" data-scope="mine" bindtap="onAnalyticsScope">我的</view>
+      </view>
+      <view class="analytics-metrics">
+        <view><text>成交额</text><text class="num">¥{{analyticsView.turnoverText}}</text></view>
+        <view><text>已确认实收</text><text class="num">{{analyticsView.receiptsText}}</text></view>
+        <view><text>订单／件数</text><text class="num">{{analyticsView.orderCount}}／{{analyticsView.itemCount}}</text></view>
+        <view><text>客单价</text><text class="num">¥{{analyticsView.avgText}}</text></view>
+        <view><text>优惠额</text><text class="num">¥{{analyticsView.discountText}}</text></view>
+        <view><text>毛利／毛利率</text><text class="num">{{analyticsView.profitText}}／{{analyticsView.marginText}}</text></view>
+        <view><text>撤单（非退款）</text><text class="num">{{analyticsView.voidText}}</text></view>
+      </view>
+      <view wx:if="{{analyticsView.missingCost}}" class="hint">{{analyticsView.missingCost}} 单成本未知，毛利不可计算</view>
+      <view wx:if="{{analyticsMessage}}" class="hint">{{analyticsMessage}}</view>
+      <view class="hint">统计更新于 {{analyticsView.generatedAtText}} · 数据覆盖所选完整日期</view>
+      <view class="analytics-compare">
+        <view>环比 {{analyticsCompare.previous}}<text>{{analyticsCompare.previousRange}}</text></view>
+        <view>同比 {{analyticsCompare.year}}<text>{{analyticsCompare.yearRange}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{isOwnerStorePrimary && analyticsState === 'ready'}}" class="card">
+      <view class="card-head"><text class="card-title">导出汇总报表</text><text class="card-extra">CSV · 金额单位为分</text></view>
+      <view class="analytics-sorts">
+        <view class="analytics-chip" data-section="overview" bindtap="onExportSummary">经营总览</view>
+        <view class="analytics-chip" data-section="trend" bindtap="onExportSummary">每日趋势</view>
+        <view class="analytics-chip" data-section="products" bindtap="onExportSummary">商品销售</view>
+        <view class="analytics-chip" data-section="categories" bindtap="onExportSummary">分类销售</view>
+        <view class="analytics-chip" data-section="inventory" bindtap="onExportSummary">库存成本</view>
+      </view>
+      <view wx:if="{{exportText}}" class="hint">{{exportText}}</view>
+      <view wx:if="{{exportFileReady && !exportBusy}}" class="backfill-btn" bindtap="onShareExportFile">分享／保存报表到微信</view>
+    </view>
+
+    <view class="card summary-card {{showStoreTurnover ? 'with-store' : ''}}">
+      <view class="sc-primary">
+        <view class="sc-primary-left">
+          <view class="sc-label">{{isOwnerStorePrimary ? '全店流水' : (showStoreTurnover ? '我的流水' : '流水')}}</view>
+          <view wx:if="{{isOwnerStorePrimary ? storePeriodTurnover.state === 'ready' : analyticsState === 'ready'}}" class="sc-amount num">¥{{isOwnerStorePrimary ? storePeriodTurnover.amountText : stat.sumText}}</view>
+          <view wx:elif="{{isOwnerStorePrimary ? storePeriodTurnover.state === 'loading' : analyticsState === 'loading'}}" class="primary-turnover-status dark">正在读取…</view>
+          <view wx:else class="primary-turnover-status dark">{{isOwnerStorePrimary ? '全店数据暂不可用' : '我的数据暂不可用'}}</view>
+        </view>
+        <view wx:if="{{showStoreTurnover}}" class="store-turnover store-turnover-dark">
+          <text class="store-turnover-label">{{isOwnerStorePrimary ? '我的流水' : '全店流水'}}</text>
+          <text wx:if="{{isOwnerStorePrimary && analyticsState === 'ready'}}" class="store-turnover-value num">¥{{stat.sumText}}</text>
+          <text wx:elif="{{isOwnerStorePrimary && analyticsState === 'loading'}}" class="store-turnover-status">正在读取…</text>
+          <text wx:elif="{{isOwnerStorePrimary}}" class="store-turnover-status">我的数据暂不可用</text>
+          <text wx:elif="{{storePeriodTurnover.state === 'ready'}}" class="store-turnover-value num">¥{{storePeriodTurnover.amountText}}</text>
+          <text wx:elif="{{storePeriodTurnover.state === 'loading'}}" class="store-turnover-status">正在读取…</text>
+          <text wx:else class="store-turnover-status">全店数据暂不可用</text>
+        </view>
+      </view>
+      <view class="sc-grid">
+        <view class="sc-item">
+          <text class="sc-n num">{{isOwnerStorePrimary ? (storePeriodTurnover.state === 'ready' ? storePeriodTurnover.countText : '—') : (analyticsState === 'ready' ? stat.countText : '—')}}</text>
+          <text class="sc-c">单数</text>
+        </view>
+        <view class="sc-item">
+          <text class="sc-n num">{{isOwnerStorePrimary ? (storePeriodTurnover.state === 'ready' ? '¥' + storePeriodTurnover.avgText : '—') : (analyticsState === 'ready' ? '¥' + stat.avgText : '—')}}</text>
+          <text class="sc-c">客单价</text>
+        </view>
+        <view class="sc-item">
+          <text class="sc-n num accent">{{isOwnerStorePrimary ? (storePeriodTurnover.state === 'ready' ? (storePeriodTurnover.missingCost ? '—' : '¥' + storePeriodTurnover.profitText) : '—') : (analyticsState === 'ready' ? (stat.missingCost ? '—' : '¥' + stat.profitText) : '—')}}</text>
+          <text class="sc-c">毛利</text>
+        </view>
+      </view>
+      <view wx:if="{{isOwnerStorePrimary ? storePeriodTurnover.missingCost : stat.missingCost}}" class="sc-hint">有商品成本未知，毛利无法准确计算</view>
+    </view>
+
+    <view class="card cashier-card">
+      <view class="card-head cashier-head">
+        <text class="card-title">收银员排名</text>
+        <text class="card-extra {{cashierSourceWarning ? 'source-warn' : ''}}">{{cashierSourceText}}</text>
+      </view>
+
+      <view class="cashier-sorts">
+        <view
+          class="cashier-sort {{cashierSort === item.key ? 'on' : ''}}"
+          wx:for="{{cashierSorts}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onCashierSort"
+        >{{item.name}}</view>
+      </view>
+
+      <view wx:if="{{cashierLoading}}" class="cashier-loading">正在汇总云端全部订单…</view>
+      <view wx:if="{{!cashierLoading && cashierEmpty}}" class="hint">这个时间段还没有收银员数据</view>
+
+      <view
+        class="cashier-row"
+        wx:for="{{cashierRows}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCashierRow"
+      >
+        <view class="cashier-main">
+          <view class="cashier-rank {{item.rank <= 3 ? 'top' : ''}}">{{item.rank}}</view>
+          <view class="cashier-avatar">{{item.initial}}</view>
+          <view class="cashier-name-box">
+            <view class="cashier-name-line">
+              <text class="cashier-name">{{item.name}}</text>
+              <text class="cashier-role">{{item.roleText}}{{item.isMe ? ' · 我' : ''}}</text>
+            </view>
+            <view class="cashier-brief">{{item.orderCount}} 单 · {{item.itemCountText}} 件 · {{item.shareText}}</view>
+          </view>
+          <view class="cashier-amount-box">
+            <text class="cashier-amount num">{{item.metricText}}</text>
+            <text class="cashier-amount-label">{{item.metricLabel}}</text>
+          </view>
+        </view>
+
+        <view class="cashier-share-track">
+          <view class="cashier-share-fill" style="width: {{item.shareWidth}}%;"></view>
+        </view>
+
+        <view wx:if="{{item.expanded}}" class="cashier-detail">
+          <view class="cashier-metric"><text class="metric-value num">{{item.receivedText}}</text><text class="metric-label">实收额</text></view>
+          <view class="cashier-metric"><text class="metric-value num">{{item.orderCount}}</text><text class="metric-label">订单数</text></view>
+          <view class="cashier-metric"><text class="metric-value num">{{item.itemCountText}}</text><text class="metric-label">销售件数</text></view>
+          <view class="cashier-metric"><text class="metric-value num">¥{{item.avgText}}</text><text class="metric-label">客单价</text></view>
+          <view class="cashier-metric"><text class="metric-value num">{{item.missingCost ? '—' : '¥' + item.profitText}}</text><text class="metric-label">毛利{{item.missingCost ? '（部分未知）' : ''}}</text></view>
+          <view wx:if="{{item.showShare}}" class="cashier-metric"><text class="metric-value num">{{item.share}}%</text><text class="metric-label">{{item.metricLabel}}占比</text></view>
+          <view wx:if="{{item.unsettledCount || item.voidCount}}" class="cashier-flags">
+            <text wx:if="{{item.unsettledCount}}" class="cashier-flag warn">未结赊账 {{item.unsettledCount}} 笔 · ¥{{item.unsettledText}}</text>
+            <text wx:if="{{item.voidCount}}" class="cashier-flag danger">撤单 {{item.voidCount}} 笔 · ¥{{item.voidText}}</text>
+          </view>
+        </view>
+        <view class="cashier-expand-hint">{{item.expanded ? '收起汇总' : '查看汇总'}}⌄</view>
+      </view>
+      <view
+        wx:if="{{!cashierLoading && cashierHasMore}}"
+        class="cashier-list-toggle"
+        bindtap="onCashierListToggle"
+      >{{cashierListExpanded ? '收起至前 3 名' : '展开全部（还有 ' + cashierHiddenCount + ' 名）'}} {{cashierListExpanded ? '⌃' : '⌄'}}</view>
+    </view>
+
+    <view class="card" wx:if="{{analyticsState === 'ready' && analyticsView}}">
+      <view class="card-head">
+        <text class="card-title">{{analyticsView.scopeText}}的经营趋势</text>
+        <text class="card-extra">{{analyticsView.trendUnit}}</text>
+      </view>
+      <view class="analytics-sorts">
+        <view data-metric="turnover" bindtap="onTrendMetric" class="analytics-chip {{trendMetric === 'turnover' ? 'on' : ''}}">成交额</view>
+        <view data-metric="orderCount" bindtap="onTrendMetric" class="analytics-chip {{trendMetric === 'orderCount' ? 'on' : ''}}">订单数</view>
+        <view data-metric="profit" bindtap="onTrendMetric" class="analytics-chip {{trendMetric === 'profit' ? 'on' : ''}}">毛利</view>
+      </view>
+      <view class="chart">
+        <view class="bar-col" wx:for="{{analyticsView.trend}}" wx:key="key" data-label="{{item.key}}" data-value="{{item.valueText}}" bindtap="onTrendPoint">
+          <view class="bar-wrap">
+            <view class="bar" style="height: {{item.h}}%"></view>
+          </view>
+          <text class="bar-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{analyticsState === 'ready' && analyticsView}}" class="card">
+      <view class="card-head"><text class="card-title">商品与分类销售 · {{analyticsView.scopeText}}</text><text class="card-extra">历史名称快照</text></view>
+      <view class="analytics-sorts">
+        <view data-sort="amount" bindtap="onAnalyticsSort" class="analytics-chip {{analyticsSort === 'amount' ? 'on' : ''}}">成交额</view>
+        <view data-sort="qty" bindtap="onAnalyticsSort" class="analytics-chip {{analyticsSort === 'qty' ? 'on' : ''}}">件数</view>
+        <view data-sort="profit" bindtap="onAnalyticsSort" class="analytics-chip {{analyticsSort === 'profit' ? 'on' : ''}}">毛利</view>
+      </view>
+      <view class="analytics-subtitle">商品</view>
+      <view wx:if="{{!analyticsView.goods.length}}" class="hint">所选时间没有商品销售</view>
+      <view class="analysis-row" wx:for="{{analyticsView.goods}}" wx:key="key">
+        <view><text>{{item.name}}</text><text class="analysis-muted">{{item.categoryName}} · {{item.qty}} 件</text></view>
+        <view class="analysis-values">¥{{item.amountText}}<text>优惠 ¥{{item.discountText}} · 成本 {{item.costText}} · 毛利 {{item.profitText}} · 毛利率 {{item.marginText}}</text></view>
+      </view>
+      <view class="analytics-subtitle">分类</view>
+      <view class="analytics-sorts">
+        <view data-field="amount" bindtap="onCategoryShare" class="analytics-chip {{categoryShare === 'amount' ? 'on' : ''}}">按成交额占比</view>
+        <view data-field="qty" bindtap="onCategoryShare" class="analytics-chip {{categoryShare === 'qty' ? 'on' : ''}}">按件数占比</view>
+      </view>
+      <view class="analysis-row" wx:for="{{analyticsView.categories}}" wx:key="key">
+        <view><text>{{item.name}}</text><text class="analysis-muted">{{item.qty}} 件 · 占比 {{item.share}}%</text></view>
+        <view class="analysis-values">¥{{item.amountText}}<text>优惠 ¥{{item.discountText}} · 成本 {{item.costText}} · 毛利 {{item.profitText}} · 毛利率 {{item.marginText}}</text></view>
+      </view>
+      <view wx:if="{{analyticsView.hasMore}}" class="backfill-btn" bindtap="onAnalyticsExpand">{{analyticsExpanded ? '收起' : '展开全部'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><text class="card-title">库存与成本 · 截至现在</text><text class="card-extra">{{inventoryView.updatedAtText}}</text></view>
+      <view wx:if="{{inventoryState === 'loading'}}" class="hint">正在读取库存快照…</view>
+      <view wx:elif="{{inventoryState === 'error'}}" class="hint">库存数据暂不可用，请下拉重试</view>
+      <view wx:elif="{{inventoryView}}">
+        <view class="analytics-metrics">
+          <view><text>在手／有效预留／可售</text><text class="num">{{inventoryView.onHand}}／{{inventoryView.reserved}}／{{inventoryView.available}}</text></view>
+          <view><text>已知库存价值</text><text class="num">{{inventoryView.valueText}}</text></view>
+          <view><text>低库存／缺货商品</text><text class="num">{{inventoryView.lowStockSku}}／{{inventoryView.outOfStockSku}}</text></view>
+          <view><text>成本未知商品</text><text class="num">{{inventoryView.missingCostSku}}</text></view>
+        </view>
+        <view class="hint">仅统计跟踪库存的 {{inventoryView.trackedSku}} 种商品；另有 {{inventoryView.untrackedSku}} 种商品不跟踪库存。</view>
+        <view class="analytics-subtitle">所选期间库存变动 <text wx:if="{{inventoryView.movementState !== 'restricted'}}" class="inventory-log-link" bindtap="onInventoryLogs">查看库存流水 ›</text></view>
+        <view wx:if="{{inventoryView.movementState === 'restricted'}}" class="hint">店长未开放库存流水权限</view>
+        <view wx:elif="{{inventoryView.movementState !== 'ready'}}" class="hint">历史库存流水覆盖不足，期间变动数据不足</view>
+        <view wx:elif="{{!inventoryView.movements.length}}" class="hint">所选期间没有库存变动</view>
+        <view wx:if="{{inventoryView.movementCategories.length}}" class="hint">按分类汇总</view>
+        <view class="analysis-row" wx:for="{{inventoryView.movementCategories}}" wx:key="key">
+          <view><text>{{item.group}} · {{item.name}}</text><text class="analysis-muted">{{item.count}} 笔</text></view>
+          <view class="analysis-values">{{item.qty}} 件<text>库存金额变动 {{item.amountText}}</text></view>
+        </view>
+        <view wx:if="{{inventoryView.movements.length}}" class="hint">按商品汇总</view>
+        <view class="analysis-row" wx:for="{{inventoryView.movements}}" wx:key="key">
+          <view><text>{{item.group}} · {{item.name}}</text><text class="analysis-muted">{{item.count}} 笔</text></view>
+          <view class="analysis-values">{{item.qty}} 件<text>库存金额变动 {{item.amountText}}</text></view>
+        </view>
+        <view class="analytics-subtitle">未售商品与可售天数</view>
+        <view wx:if="{{inventoryView.unsoldState !== 'ready'}}" class="hint">当前角色或历史覆盖不足，无法计算未售商品</view>
+        <view wx:else class="hint">所选期间零销量且目前有库存：{{inventoryView.unsoldCount}} 种；仅按所选期间销量估算可售天数</view>
+        <view class="analysis-row" wx:for="{{inventoryView.unsold}}" wx:key="id"><text>{{item.name}}</text><text>{{item.onHand}} 件</text></view>
+        <view class="analysis-row" wx:for="{{inventoryView.active}}" wx:key="name"><text>{{item.name}}</text><text>预计 {{item.days}} 天</text></view>
+        <view class="hint">库存周转率：数据不足（缺少可信的期初库存价值快照）</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">收款方式</text>
+        <text class="card-extra">按订单数</text>
+      </view>
+      <view wx:if="{{breakdownState === 'loading'}}" class="hint">正在汇总云端数据…</view>
+      <view wx:elif="{{breakdownState === 'error'}}" class="hint">{{isOwnerStorePrimary ? '全店统计暂不可用' : '我的统计暂不可用'}}</view>
+      <view wx:elif="{{!stat.pays.length}}" class="hint">还没有数据</view>
+      <view class="pay-row" wx:for="{{stat.pays}}" wx:key="key">
+        <view class="pay-top">
+          <text class="pay-name">{{item.name}}</text>
+          <text class="pay-amount num">¥{{item.amountText}} · {{item.count}}单 · {{item.pct}}%</text>
+        </view>
+        <view class="pay-track">
+          <view class="pay-fill" style="width: {{item.w}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">卖得最好</text>
+        <text class="card-extra">按件数</text>
+      </view>
+      <view wx:if="{{breakdownState === 'loading'}}" class="hint">正在汇总云端数据…</view>
+      <view wx:elif="{{breakdownState === 'error'}}" class="hint">{{isOwnerStorePrimary ? '全店统计暂不可用' : '我的统计暂不可用'}}</view>
+      <view wx:elif="{{!stat.tops.length}}" class="hint">还没有数据</view>
+      <view class="top-row" wx:for="{{stat.tops}}" wx:key="name">
+        <view class="top-name">{{item.name}}</view>
+        <view class="top-track">
+          <view class="top-fill" style="width: {{item.w}}%"></view>
+        </view>
+        <text class="top-qty num">{{item.qtyText}}件</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

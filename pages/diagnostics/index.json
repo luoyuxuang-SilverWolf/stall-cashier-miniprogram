@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小程序自检",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "@pullText",
+  "usingComponents": {}
+}

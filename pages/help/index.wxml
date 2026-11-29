@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{tab === 'help' ? 'on' : ''}}" data-tab="help" bindtap="onTab">帮助</view>
+    <view class="tab {{tab === 'feedback' ? 'on' : ''}}" data-tab="feedback" bindtap="onTab">反馈</view>
+  </view>
+
+  <view wx:if="{{tab === 'help'}}">
+    <view class="card faq">
+      <view class="q">收银台看不到某个商品？</view>
+      <view class="a">请确认商品已经上架。跟踪库存的商品还需要有可用库存；不跟踪库存的商品不受库存数量限制。多人版可先下拉刷新，等待云端商品和库存同步完成。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">多人同时卖同一件商品，库存怎么算？</view>
+      <view class="a">微信或支付宝亮码收款前会先在云端锁定库存 5 分钟。先锁定成功的人可以继续收款；后到的人会在亮码前看到库存不足，购物车也会自动清空，避免顾客付款后才发现缺货。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">顾客说付了，但你没收到？</view>
+      <view class="a">小程序不能读取真实到账结果，请以微信或支付宝的到账通知、账单为准。没有确认到账时不要点「顾客已付款」；返回或取消后，锁定的库存会释放且不会生成订单。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">毛利显示「—」？</view>
+      <view class="a">表示订单中存在成本未知的商品，不会把未知成本误当成 0。可在仓库补充商品成本；已有库存需要通过「成本重估」修正库存总成本。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">店员应该使用谁的收款码？</view>
+      <view class="a">店长可在设置中选择是否把店主收款码同步给店员。开启时全员使用店主共享码；关闭时每台手机使用各自上传的本地私有码，本地私有码不会上传云端。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">提示称呼重复，为什么不能进入多人版？</view>
+      <view class="a">同一摊位成员称呼必须唯一，只能使用中文、英文字母和数字。历史重名成员会被退出多人模式；修改为唯一称呼后即可恢复登录和云端功能。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">换手机后数据还在吗？</view>
+      <view class="a">单人版数据只保存在原手机，换设备不会自动同步。多人版的商品、分类、订单和库存以云端为准，重新登录同一微信并进入原摊位后可重新同步；各设备购物车、挂单和私有收款码仍只保存在本机。</view>
+    </view>
+
+    <view class="card faq">
+      <view class="q">页面数据没有及时更新？</view>
+      <view class="a">收银、账本、仓库和我的页面都支持下拉刷新。多人版请保持联网；仍有问题时可到「我的 → 设置 → 小程序自检」查看具体异常并复制诊断报告。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'feedback'}}">
+    <view class="card">
+      <view class="card-title">怎么给开发者提反馈</view>
+      <view class="step">
+        <text class="num-tag">1</text>
+        <text class="step-text">点小程序右上角的「···」</text>
+      </view>
+      <view class="step">
+        <text class="num-tag">2</text>
+        <text class="step-text">选「反馈与投诉」</text>
+      </view>
+      <view class="step">
+        <text class="num-tag">3</text>
+        <text class="step-text">选「向开发者反馈」</text>
+      </view>
+      <view class="step last">
+        <text class="num-tag">4</text>
+        <text class="step-text">描述遇到的问题，有截图更好</text>
+      </view>
+    </view>
+
+    <view class="copy-btn" bindtap="copyTemplate">复制一个问题描述模板</view>
+
+    <view class="thanks">感谢你的支持</view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

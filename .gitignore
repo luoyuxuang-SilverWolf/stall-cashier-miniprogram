@@ -1,0 +1,16 @@
+# 微信开发者工具的本机配置
+project.private.config.json
+
+# 本机依赖与临时文件
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 排障日志和数据库导出不得随代码提交
+*本机排障日志*.txt
+*云函数日志*.txt
+database_export-*.json

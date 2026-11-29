@@ -1,0 +1,581 @@
+.layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------- 应收 ---------------- */
+.amount-card {
+  margin: 20rpx 24rpx 0;
+  padding: 40rpx 36rpx 36rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #ff5a1f 0%, #ff8a3d 100%);
+  color: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(255, 90, 31, 0.28);
+}
+
+.amount-label {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+.amount {
+  margin-top: 8rpx;
+  font-size: 92rpx;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1rpx;
+}
+
+.yen {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-right: 6rpx;
+}
+
+.amount-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* ---------------- 卡片 ---------------- */
+.card {
+  margin: 20rpx 24rpx 0;
+}
+
+.line {
+  padding: 16rpx 0;
+  font-size: 27rpx;
+}
+
+.line:first-child {
+  padding-top: 4rpx;
+}
+
+.total {
+  margin-top: 8rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--line);
+  font-size: 30rpx;
+}
+
+.accent {
+  color: var(--primary);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.card-extra {
+  font-size: 24rpx;
+  color: var(--primary);
+}
+
+/* ---------------- 选项 ---------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chip {
+  height: 68rpx;
+  padding: 0 28rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 34rpx;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  border: 2rpx solid transparent;
+}
+
+.chip.on {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.pays {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pay {
+  flex: 1;
+  min-width: 20%;
+  height: 76rpx;
+  margin: 0 10rpx 16rpx 0;
+  border-radius: 16rpx;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid transparent;
+}
+
+.pay:last-child {
+  margin-right: 0;
+}
+
+.pay.on {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---------------- 现金 ---------------- */
+.cash {
+  margin-top: 8rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.cash-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 27rpx;
+}
+
+.cash-input-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  height: 80rpx;
+  min-width: 280rpx;
+}
+
+.cash-input {
+  flex: 1;
+  height: 80rpx;
+  text-align: right;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.ph {
+  color: var(--text-3);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.quick-btn {
+  height: 64rpx;
+  padding: 0 28rpx;
+  margin: 0 16rpx 12rpx 0;
+  border-radius: 32rpx;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+}
+
+.change {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: var(--success-soft);
+}
+
+.change.neg {
+  background: var(--danger-soft);
+}
+
+.change-label {
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.change-amount {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.change.neg .change-amount {
+  color: var(--danger);
+}
+
+/* ---------------- 赊账 ---------------- */
+.credit {
+  margin-top: 8rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.credit-row {
+  display: flex;
+  align-items: center;
+  min-height: 92rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.credit-row:last-of-type {
+  border-bottom: none;
+}
+
+.credit-label {
+  flex: none;
+  width: 140rpx;
+  font-size: 27rpx;
+  color: var(--text-2);
+}
+
+.req {
+  color: var(--danger);
+  margin-left: 4rpx;
+}
+
+.credit-input {
+  flex: 1;
+  min-width: 0;
+  height: 92rpx;
+  text-align: right;
+  font-size: 29rpx;
+}
+
+.debtors {
+  margin-top: 12rpx;
+}
+
+.debtors-title {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.debtor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.debtor-chip {
+  display: flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 24rpx;
+  margin: 0 16rpx 12rpx 0;
+  border-radius: 30rpx;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 25rpx;
+}
+
+.dot {
+  margin-left: 8rpx;
+  font-size: 19rpx;
+  color: var(--danger);
+}
+
+.qr-hint {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.qr-hint.warn {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------------- 明细 ---------------- */
+.detail {
+  margin-top: 12rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+}
+
+.detail-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.detail-name .tag {
+  margin-left: 10rpx;
+}
+
+.detail-qty {
+  flex: none;
+  margin: 0 16rpx;
+  font-size: 23rpx;
+}
+
+.detail-amount {
+  flex: none;
+  width: 130rpx;
+  text-align: right;
+}
+
+.profit-box {
+  margin-top: 12rpx;
+}
+
+.hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.bottom-space {
+  height: 40rpx;
+}
+
+/* ---------------- 底部 ---------------- */
+.footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1rpx solid var(--line);
+}
+
+.footer-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.footer-amount {
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.footer-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.footer-btn {
+  flex: none;
+  height: 92rpx;
+  padding: 0 64rpx;
+  border-radius: 46rpx;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(255, 90, 31, 0.3);
+}
+
+.footer-btn.disabled {
+  opacity: 0.5;
+}
+
+/* ---------------- 弹层 ---------------- */
+.modal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 660rpx;
+  padding: 40rpx 36rpx 28rpx;
+  border-radius: 28rpx;
+  background: var(--card);
+}
+
+.modal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.modal-input-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 32rpx 0 8rpx;
+  padding: 0 8rpx 16rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.modal-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 88rpx;
+  padding: 0 8rpx;
+  font-size: 60rpx;
+  font-weight: 700;
+  text-align: center;
+  line-height: 88rpx;
+}
+
+.modal-input.compact {
+  font-size: 42rpx;
+}
+
+.modal-suffix {
+  flex: none;
+  font-size: 28rpx;
+  color: var(--text-2);
+  margin-left: 8rpx;
+}
+
+.modal-actions {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 84rpx;
+  border-radius: 42rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.modal-btn.ghost {
+  background: var(--bg);
+  color: var(--text-2);
+  margin-right: 20rpx;
+}
+
+.modal-btn.primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ---------------- 收款码 ---------------- */
+.qr-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-box {
+  width: 620rpx;
+  padding: 40rpx 36rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #16181d;
+}
+
+.qr-img {
+  width: 440rpx;
+  height: 440rpx;
+  margin: 24rpx 0;
+  background: #f4f5f7;
+}
+
+.qr-amount {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #ff5a1f;
+}
+
+.qr-tip {
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  color: #6b7280;
+  text-align: center;
+}
+
+.qr-actions {
+  display: flex;
+  width: 100%;
+  margin-top: 32rpx;
+}
+
+.qa-ghost {
+  flex: 0 0 200rpx;
+  height: 92rpx;
+  margin-right: 20rpx;
+  border-radius: 46rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f5f7;
+  color: #6b7280;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.qa-primary {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 46rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff5a1f;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(255, 90, 31, 0.3);
+}

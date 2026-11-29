@@ -1,0 +1,83 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.about-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0 36rpx;
+}
+
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 32rpx;
+}
+
+.app-name {
+  margin-top: 20rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.app-ver {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.line {
+  display: flex;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.line.last {
+  border-bottom: none;
+}
+
+.l-label {
+  flex: none;
+  width: 150rpx;
+  font-size: 25rpx;
+  color: var(--text-3);
+}
+
+.l-value {
+  flex: 1;
+  font-size: 25rpx;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.thanks-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx 24rpx;
+  text-align: center;
+}
+
+.thanks-title {
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.thanks-name {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.foot {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.bottom-space {
+  height: 60rpx;
+}

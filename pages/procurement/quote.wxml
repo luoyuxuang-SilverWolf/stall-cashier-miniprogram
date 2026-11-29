@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="card">
+    <view class="title">报价与费用</view>
+    <view class="hint">运费、其他费用和优惠按整批计；包装费按每件计。预计采购数量会补足损耗，测算仅用于选品。</view>
+    <view class="field"><view class="label">供应商 *</view><input class="input" value="{{supplier}}" maxlength="40" placeholder="名称或代号" data-field="supplier" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">采购单价（元）*</view><input class="input" type="digit" value="{{unitPriceText}}" placeholder="0.00" data-field="unitPriceText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">起订量（件）*</view><input class="input" type="number" value="{{minQtyText}}" placeholder="1" data-field="minQtyText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">整批运费（元）</view><input class="input" type="digit" value="{{freightText}}" placeholder="0.00" data-field="freightText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">单件包装费（元）</view><input class="input" type="digit" value="{{packingText}}" placeholder="0.00" data-field="packingText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">其他整批费用（元）</view><input class="input" type="digit" value="{{otherText}}" placeholder="0.00" data-field="otherText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">整批优惠（元）</view><input class="input" type="digit" value="{{discountText}}" placeholder="0.00" data-field="discountText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">预估损耗率（0–99%）</view><input class="input" type="number" value="{{lossText}}" placeholder="0" data-field="lossText" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">报价日期</view><input class="input" value="{{quotedOn}}" maxlength="20" placeholder="例如 2026-11-05" data-field="quotedOn" bindinput="onFieldInput" /></view>
+    <view class="field"><view class="label">备注</view><textarea class="textarea" value="{{note}}" maxlength="120" placeholder="交期、质量、付款条件等" data-field="note" bindinput="onFieldInput" /></view>
+  </view>
+  <view class="card danger-text" wx:if="{{previewError}}">{{previewError}}</view>
+  <view class="card" wx:if="{{preview.valid}}">
+    <view class="title">本次测算</view>
+    <view class="metric"><text>计划采购 / 可售</text><text class="value">{{preview.quantity}} / {{preview.usableQty}} 件</text></view>
+    <view class="metric"><text>预计总投入</text><text class="value">¥{{preview.totalText}}</text></view>
+    <view class="metric"><text>单件到手成本</text><text class="value">¥{{preview.unitCostText}}</text></view>
+    <view class="metric"><text>单件毛利 / 毛利率</text><text class="value">{{preview.unitProfitText}} / {{preview.marginText}}</text></view>
+    <view class="metric"><text>预计销售利润</text><text class="value">{{preview.forecastProfitText}}</text></view>
+    <view class="metric"><text>预计剩余件数 / 占用资金</text><text class="value">{{preview.unsoldText}}</text></view>
+    <view class="hint">预计销量和目标售价留空时，利润显示“—”；该测算不会写入经营账本。</view>
+  </view>
+  <view class="sticky"><view class="button" bindtap="saveQuote">保存报价</view></view>
+  <view class="button danger" wx:if="{{quoteId}}" bindtap="deleteQuote">删除报价</view>
+</view>

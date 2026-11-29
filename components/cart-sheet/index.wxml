@@ -1,0 +1,44 @@
+<view class="mask {{show ? 'show' : ''}}" bindtap="onClose" catchtouchmove="noop"></view>
+
+<view class="sheet {{show ? 'show' : ''}}">
+  <view class="handle"></view>
+
+  <view class="head">
+    <view class="head-left">
+      <text class="title">当前订单</text>
+      <text class="count">{{count}} 件</text>
+    </view>
+    <view class="clear" bindtap="onClear" wx:if="{{items.length}}">清空</view>
+  </view>
+
+  <scroll-view scroll-y class="list">
+    <view class="line" wx:for="{{items}}" wx:key="key">
+      <view class="line-info" data-key="{{item.key}}" bindtap="onEdit">
+        <view class="line-name">
+          <text class="name-text">{{item.name}}</text>
+          <text wx:if="{{item.discountLabel}}" class="tag">{{item.discountLabel}}</text>
+        </view>
+        <view class="line-unit">¥{{item.priceText}} / {{item.unit}}</view>
+      </view>
+
+      <view class="stepper">
+        <view class="step" data-key="{{item.key}}" bindtap="onDec" hover-class="step-hover">−</view>
+        <text class="qty num">{{item.qty}}</text>
+        <view class="step" data-key="{{item.key}}" bindtap="onInc" hover-class="step-hover">+</view>
+      </view>
+
+      <view class="line-amount num">¥{{item.amountText}}</view>
+    </view>
+
+    <view wx:if="{{!items.length}}" class="empty-tip">还没有选商品</view>
+  </scroll-view>
+
+  <view class="foot">
+    <view class="foot-sum">
+      <text class="foot-label">合计</text>
+      <text class="foot-amount num">¥{{amountText}}</text>
+      <text wx:if="{{discountText}}" class="foot-discount">已优惠 ¥{{discountText}}</text>
+    </view>
+    <view class="foot-btn {{items.length ? '' : 'disabled'}}" bindtap="onSubmit">去结算</view>
+  </view>
+</view>

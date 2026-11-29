@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="periods">
+    <view
+      class="period {{period === item.key ? 'on' : ''}}"
+      wx:for="{{periods}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onPeriod"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="card hero">
+    <view class="hero-label">流水</view>
+    <view class="hero-amount num">¥{{sumText}}</view>
+    <view class="hero-grid">
+      <view class="hero-item">
+        <text class="hero-num num">{{countText}}</text>
+        <text class="hero-cap">单数</text>
+      </view>
+      <view class="hero-item">
+        <text class="hero-num num">¥{{avgText}}</text>
+        <text class="hero-cap">客单价</text>
+      </view>
+      <view class="hero-item">
+        <text class="hero-num num accent">¥{{profitText}}</text>
+        <text class="hero-cap">毛利</text>
+      </view>
+    </view>
+    <view wx:if="{{missingCost}}" class="hint">有商品未设置成本，毛利偏低</view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">近 7 天</text>
+      <text class="card-extra">最高 ¥{{barMaxText}}</text>
+    </view>
+    <view class="chart">
+      <view class="bar-col" wx:for="{{bars}}" wx:key="label">
+        <view class="bar-wrap">
+          <view class="bar" style="height: {{item.h}}%"></view>
+        </view>
+        <text class="bar-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">收款方式</text>
+    </view>
+    <view wx:if="{{!pays.length}}" class="hint">还没有数据</view>
+    <view class="pay-row" wx:for="{{pays}}" wx:key="key">
+      <view class="pay-top">
+        <text class="pay-name">{{item.name}}</text>
+        <text class="pay-amount num">¥{{item.amountText}} · {{item.pct}}%</text>
+      </view>
+      <view class="pay-track">
+        <view class="pay-fill" style="width: {{item.w}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">卖得最好</text>
+      <text class="card-extra">按件数</text>
+    </view>
+    <view wx:if="{{!tops.length}}" class="hint">还没有数据</view>
+    <view class="top-row" wx:for="{{tops}}" wx:key="name">
+      <view class="top-name">{{item.name}}</view>
+      <view class="top-track">
+        <view class="top-fill" style="width: {{item.w}}%"></view>
+      </view>
+      <text class="top-qty num">{{item.qtyText}}件</text>
+    </view>
+  </view>
+
+  <view class="foot-note">数据全部存在本机，换手机不会自动同步</view>
+  <view class="bottom-space"></view>
+</view>

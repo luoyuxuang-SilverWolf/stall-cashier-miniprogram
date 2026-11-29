@@ -1,0 +1,177 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.target {
+  background: var(--primary-soft);
+}
+
+.target-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.target-sub {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.unit {
+  flex: none;
+  margin-left: 8rpx;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.money-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.money-sign {
+  font-size: 28rpx;
+  color: var(--text-2);
+  margin-right: 4rpx;
+}
+
+.preview {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--success-soft);
+}
+
+.pv-main {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.pv-sub {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.actions {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.actions .back {
+  flex: 0 0 220rpx;
+  margin-right: 20rpx;
+}
+
+.actions .go {
+  flex: 1;
+}
+
+/* 选择商品 */
+.search-box {
+  height: 76rpx;
+  padding: 0 28rpx;
+  border-radius: 38rpx;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  height: 76rpx;
+  font-size: 27rpx;
+}
+
+.ph {
+  color: var(--text-3);
+}
+
+.hint {
+  padding: 20rpx 8rpx 8rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.list {
+  margin-top: 8rpx;
+}
+
+.add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  margin-bottom: 12rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed var(--line);
+  background: transparent;
+}
+
+.add-plus {
+  font-size: 34rpx;
+  color: var(--text-3);
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.row-edit {
+  flex: none;
+  margin-left: 16rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 23rpx;
+  line-height: 1.2;
+}
+
+.empty-actions {
+  margin-top: 40rpx;
+  width: 400rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 12rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.row-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.arrow {
+  flex: none;
+  margin-left: 16rpx;
+  font-size: 34rpx;
+  color: var(--text-3);
+}

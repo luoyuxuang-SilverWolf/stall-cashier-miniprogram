@@ -1,0 +1,174 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.hero {
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #2b2f3a 0%, #3d4351 100%);
+  color: #ffffff;
+}
+
+.hero-label {
+  font-size: 23rpx;
+  opacity: 0.7;
+}
+
+.hero-amount {
+  margin-top: 8rpx;
+  font-size: 64rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  opacity: 0.65;
+}
+
+.metrics {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 24rpx 0;
+  border-radius: 24rpx;
+  background: var(--card);
+}
+
+.metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric + .metric {
+  border-left: 1rpx solid var(--line);
+}
+
+.m-num {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.m-num.warn {
+  color: var(--primary);
+}
+
+.m-cap {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.card {
+  margin-top: 20rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.card-extra {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.hint {
+  padding: 8rpx 0 12rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.cat-row {
+  margin-bottom: 20rpx;
+}
+
+.cat-row:last-child {
+  margin-bottom: 0;
+}
+
+.cat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.cat-name {
+  font-size: 26rpx;
+}
+
+.cat-value {
+  font-size: 23rpx;
+  color: var(--text-3);
+}
+
+.cat-track {
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.cat-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #333a47, #5b6474);
+}
+
+.slow-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.slow-row:last-child {
+  border-bottom: none;
+}
+
+.slow-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.slow-name {
+  display: block;
+  font-size: 27rpx;
+}
+
+.slow-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.slow-value {
+  flex: none;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.foot-note {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.bottom-space {
+  height: 40rpx;
+}

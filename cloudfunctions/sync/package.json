@@ -1,0 +1,9 @@
+{
+  "name": "sync",
+  "version": "0.9.5",
+  "description": "摆摊收银 - 库存与订单同步",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

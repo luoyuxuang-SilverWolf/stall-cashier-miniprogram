@@ -1,0 +1,275 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.summary-card {
+  padding: 30rpx;
+  border-radius: 28rpx;
+  background: var(--card);
+  border: 2rpx solid var(--line);
+}
+
+.summary-card.status-pass {
+  background: var(--success-soft);
+  border-color: rgba(22, 163, 74, 0.18);
+}
+
+.summary-card.status-warn {
+  background: #fff8e7;
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.summary-card.status-fail {
+  background: var(--danger-soft);
+  border-color: rgba(229, 72, 77, 0.2);
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.summary-sub {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.summary-icon {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 12rpx;
+  margin-top: 30rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: var(--line);
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+
+.progress-text {
+  margin-top: 10rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.counts {
+  display: flex;
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.count-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.count-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.count-item.warn .count-num {
+  color: var(--warn);
+}
+
+.count-item.fail .count-num {
+  color: var(--danger);
+}
+
+.safe-note {
+  margin: 20rpx 8rpx 24rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.scope-text {
+  display: block;
+  margin-bottom: 6rpx;
+  color: var(--text-2);
+}
+
+.group-card {
+  margin-top: 20rpx;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.group-name {
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.status-pill {
+  padding: 5rpx 13rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  background: var(--bg);
+  color: var(--text-3);
+}
+
+.status-pill.pass {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.status-pill.warn {
+  background: #fff3d6;
+  color: var(--warn);
+}
+
+.status-pill.fail {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.check-row {
+  display: flex;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.check-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.check-mark {
+  flex: none;
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--text-3);
+}
+
+.check-mark.pass {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.check-mark.warn {
+  background: #fff3d6;
+  color: var(--warn);
+}
+
+.check-mark.fail {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.check-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.check-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.check-status {
+  margin-left: 12rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.check-status.pass {
+  color: var(--success);
+}
+
+.check-status.warn {
+  color: var(--warn);
+}
+
+.check-status.fail {
+  color: var(--danger);
+}
+
+.check-detail,
+.check-suggestion {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.check-suggestion {
+  color: var(--primary);
+}
+
+.actions {
+  margin-top: 28rpx;
+}
+
+.actions .btn + .btn {
+  margin-top: 16rpx;
+}
+
+.report-note {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.bottom-space {
+  height: 60rpx;
+}
+
+@media (prefers-color-scheme: dark) {
+  .summary-card.status-warn,
+  .status-pill.warn,
+  .check-mark.warn {
+    background: #2b2312;
+  }
+}

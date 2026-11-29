@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "收银",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "@pullText",
+  "usingComponents": {
+    "cart-sheet": "/components/cart-sheet/index",
+    "line-editor": "/components/line-editor/index"
+  }
+}

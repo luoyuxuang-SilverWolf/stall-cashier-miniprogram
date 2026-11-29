@@ -1,0 +1,6 @@
+@import "./common.wxss";
+.quote { padding: 18rpx 0; border-bottom: 1rpx solid var(--line); }
+.quote:last-child { border-bottom: 0; }
+.quote .value { min-width: 0; overflow-wrap: anywhere; }
+.quote .accent { flex: none; }
+.mini { font-size: 23rpx; line-height: 1.5; color: var(--text-2); }

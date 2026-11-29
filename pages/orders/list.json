@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "账本",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "@pullText",
+  "usingComponents": {}
+}

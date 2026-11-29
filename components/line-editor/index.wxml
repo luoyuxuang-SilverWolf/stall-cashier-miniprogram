@@ -1,0 +1,62 @@
+<view class="mask {{show ? 'show' : ''}}" bindtap="onClose" catchtouchmove="noop"></view>
+
+<view class="panel {{show ? 'show' : ''}}">
+  <view class="head">
+    <text class="title">{{line.name || '编辑商品'}}</text>
+    <text class="done" bindtap="onClose">收起</text>
+  </view>
+
+  <view class="body">
+    <view class="line-row">
+      <text class="label">数量</text>
+      <view class="stepper">
+        <view class="step" bindtap="onQtyMinus" hover-class="step-hover">−</view>
+        <input class="qty-input num" type="number" value="{{qtyText}}" bindinput="onQtyInput" />
+        <view class="step" bindtap="onQtyPlus" hover-class="step-hover">+</view>
+      </view>
+      <text class="unit">{{line.unit}}</text>
+    </view>
+
+    <view class="line-row">
+      <text class="label">单价</text>
+      <view class="money-box">
+        <text class="yuan">¥</text>
+        <input class="money-input num" type="digit" value="{{priceText}}" bindinput="onPriceInput" />
+      </view>
+    </view>
+
+    <view class="line-col">
+      <text class="label">优惠</text>
+      <view class="chips">
+        <view class="chip {{activeChip === 'none' ? 'on' : ''}}" data-chip="none" bindtap="onPickChip">不打折</view>
+        <view class="chip {{activeChip === 'p90' ? 'on' : ''}}" data-chip="p90" bindtap="onPickChip">9 折</view>
+        <view class="chip {{activeChip === 'p80' ? 'on' : ''}}" data-chip="p80" bindtap="onPickChip">8 折</view>
+        <view class="chip {{activeChip === 'p50' ? 'on' : ''}}" data-chip="p50" bindtap="onPickChip">5 折</view>
+        <view class="chip {{activeChip === 'custom' ? 'on' : ''}}" data-chip="custom" bindtap="onPickChip">自定义</view>
+        <view class="chip {{activeChip === 'fixed' ? 'on' : ''}}" data-chip="fixed" bindtap="onPickChip">一口价</view>
+      </view>
+
+      <view wx:if="{{activeChip === 'custom'}}" class="sub-row">
+        <text class="sub-label">折扣</text>
+        <input class="sub-input num" type="digit" value="{{percentText}}" bindinput="onPercentInput" />
+        <text class="sub-unit">折</text>
+      </view>
+
+      <view wx:if="{{activeChip === 'fixed'}}" class="sub-row">
+        <text class="sub-label">一口价</text>
+        <input class="sub-input num" type="digit" value="{{fixedText}}" bindinput="onFixedInput" />
+        <text class="sub-unit">元 / {{line.unit}}</text>
+      </view>
+    </view>
+
+    <view class="preview">
+      <text class="preview-label">小计</text>
+      <text class="preview-amount num">¥{{previewText}}</text>
+    </view>
+  </view>
+
+  <view class="foot">
+    <view class="del" bindtap="onRemove">删除</view>
+    <view class="ok" bindtap="onConfirm">确定</view>
+  </view>
+</view>

@@ -1,0 +1,190 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 0;
+}
+
+/* ---------------- 用户卡 ---------------- */
+.user-card {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 28rpx;
+  background: var(--card);
+}
+
+.card-hover {
+  opacity: 0.7;
+}
+
+.avatar-wrap {
+  flex: none;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 28rpx;
+  background: #f0f1f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.avatar-char {
+  font-size: 54rpx;
+  font-weight: 700;
+  color: #8a8f99;
+}
+
+.user-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  max-width: 340rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-badge {
+  flex: none;
+  margin-left: 16rpx;
+  padding: 4rpx 14rpx;
+  border: 2rpx solid var(--line);
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.user-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+/* ---------------- 店铺卡 ---------------- */
+.shop-card {
+  margin-top: 20rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #2b2f3a 0%, #3d4351 100%);
+  color: #ffffff;
+}
+
+.shop-label {
+  font-size: 22rpx;
+  opacity: 0.6;
+}
+
+.shop-name {
+  margin-top: 6rpx;
+  height: 64rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.shop-ph {
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 400;
+}
+
+.today {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.t-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.t-line {
+  width: 1rpx;
+  height: 48rpx;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.t-n {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.t-c {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  opacity: 0.6;
+}
+
+/* ---------------- 菜单 ---------------- */
+.menu {
+  margin-top: 24rpx;
+  border-radius: 24rpx;
+  background: var(--card);
+  padding: 0 24rpx;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 108rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item-hover {
+  opacity: 0.6;
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.i-name {
+  font-size: 29rpx;
+  font-weight: 500;
+}
+
+.i-desc {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.arrow {
+  flex: none;
+  margin-left: 16rpx;
+  font-size: 34rpx;
+  color: var(--text-3);
+}
+
+.version {
+  margin-top: 48rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}

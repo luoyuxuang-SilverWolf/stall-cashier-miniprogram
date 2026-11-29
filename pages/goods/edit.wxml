@@ -1,0 +1,157 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <text class="field-label">名称</text>
+      <input
+        class="field-input"
+        value="{{name}}"
+        disabled="{{!canEditBase}}"
+        data-field="name"
+        placeholder="比如：烤肠"
+        placeholder-class="input-placeholder"
+        bindinput="onField"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">售价</text>
+      <view class="money-wrap">
+        <text class="money-sign">¥</text>
+        <input
+          class="field-input num"
+          type="digit"
+          value="{{priceText}}"
+          disabled="{{!canEditBase}}"
+          data-field="priceText"
+          placeholder="0.00"
+          placeholder-class="input-placeholder"
+          bindinput="onField"
+        />
+      </view>
+    </view>
+
+    <view class="field" wx:if="{{canViewCost || canManageCost}}">
+      <text class="field-label">成本价</text>
+      <view class="money-wrap">
+        <text class="money-sign">¥</text>
+        <input
+          class="field-input num"
+          type="digit"
+          value="{{costText}}"
+          disabled="{{!canManageCost}}"
+          data-field="costText"
+          placeholder="选填，填了才能算毛利"
+          placeholder-class="input-placeholder"
+          bindinput="onField"
+        />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">单位</text>
+      <input
+        class="field-input"
+        value="{{unit}}"
+        disabled="{{!canEditBase}}"
+        data-field="unit"
+        placeholder="件"
+        placeholder-class="input-placeholder"
+        bindinput="onField"
+        maxlength="4"
+      />
+    </view>
+
+    <picker mode="selector" range="{{catNames}}" value="{{catIndex}}" disabled="{{!canEditBase}}" bindchange="onCatChange">
+      <view class="field">
+        <text class="field-label">分类</text>
+        <view class="field-value">{{catNames[catIndex]}}</view>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="field" wx:if="{{canManageCategory}}" bindtap="toggleNewCat">
+      <text class="field-label">新建分类</text>
+      <view class="field-value dim">{{showNewCat ? '收起' : '点击添加'}}</view>
+    </view>
+
+    <view wx:if="{{showNewCat}}" class="inline-input">
+      <input
+        class="inline-field"
+        placeholder="分类名，比如：饮品"
+        placeholder-class="input-placeholder"
+        focus="{{showNewCat}}"
+        confirm-type="done"
+        confirm-hold="{{true}}"
+        maxlength="10"
+        bindinput="onNewCatInput"
+        bindconfirm="confirmNewCat"
+      />
+      <view class="inline-btn" bindtap="confirmNewCat">添加</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="field-label">在收银台出售</text>
+      <switch checked="{{onShelf}}" disabled="{{!canManageShelf}}" color="#FF5A1F" bindchange="onShelfToggle" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">跟踪库存</text>
+      <switch checked="{{stockEnabled}}" disabled="{{!canManageTracking}}" color="#FF5A1F" bindchange="onStockToggle" />
+    </view>
+
+    <view class="field" wx:if="{{stockEnabled && !isTeam && !isEdit && !willRestock}}">
+      <text class="field-label">当前库存</text>
+      <input
+        class="field-input num"
+        type="digit"
+        value="{{stockText}}"
+        data-field="stockText"
+        placeholder="0"
+        placeholder-class="input-placeholder"
+        bindinput="onField"
+      />
+    </view>
+
+    <view class="field" wx:if="{{stockEnabled && willRestock}}">
+      <text class="field-label">当前库存</text>
+      <text class="field-value dim">保存后录入本次进货</text>
+    </view>
+
+    <view class="field" wx:if="{{stockEnabled && (isTeam || isEdit) && !willRestock}}">
+      <text class="field-label">当前库存</text>
+      <text class="field-value dim">{{stockText}}（请在仓库入库或盘点）</text>
+    </view>
+
+    <view class="field" wx:if="{{stockEnabled}}">
+      <text class="field-label">缺货提醒</text>
+      <input
+        class="field-input num"
+        type="digit"
+        value="{{lowStockText}}"
+        disabled="{{!canEditBase}}"
+        data-field="lowStockText"
+        placeholder="5"
+        placeholder-class="input-placeholder"
+        bindinput="onField"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">设为常用</text>
+      <switch checked="{{favorite}}" disabled="{{!canEditBase}}" color="#FF5A1F" bindchange="onFavToggle" />
+    </view>
+  </view>
+
+  <view class="tip">关掉「在收银台出售」后，这个商品就不会出现在收银台，库存仍然保留。当前版本库存数量只支持整数；多人版禁止超卖。</view>
+
+  <view class="bottom-space"></view>
+
+  <view class="footer-bar">
+    <view class="btn btn-ghost" wx:if="{{isEdit && canDelete}}" bindtap="onDelete">删除</view>
+    <view wx:if="{{!isEdit || canEditBase || canManageCost || canManageShelf || canManageTracking}}"
+      class="btn btn-primary {{isEdit ? 'flex1' : ''}}" bindtap="onSave">保存</view>
+  </view>
+</view>

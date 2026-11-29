@@ -1,0 +1,13 @@
+@import "./common.wxss";
+.toolbar { display: flex; gap: 12rpx; margin: 20rpx 0; }
+.toolbar .button { flex: 1; }
+.filters { display: flex; gap: 10rpx; margin-bottom: 18rpx; }
+.filter { flex: 1; text-align: center; padding: 15rpx 0; border-radius: 14rpx; background: var(--card); color: var(--text-2); }
+.filter.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.name { min-width: 0; font-size: 31rpx; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.small { font-size: 24rpx; }
+.top-gap { margin-top: 15rpx; }
+.card > .row { align-items: flex-start; }
+.card > .row > .pill { flex: none; }
+.metric { flex-direction: column; gap: 4rpx; padding: 12rpx 0; }
+.metric .value { text-align: left; font-size: 29rpx; }

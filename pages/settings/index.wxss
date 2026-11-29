@@ -1,0 +1,102 @@
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 0;
+}
+
+.arrow {
+  margin-left: 8rpx;
+  font-size: 32rpx;
+  color: var(--text-3);
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.section-title {
+  padding: 32rpx 8rpx 12rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.qr-row {
+  display: flex;
+}
+
+.qr-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.qr-box {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 20rpx;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.qr-img {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.qr-add {
+  font-size: 56rpx;
+  color: var(--text-3);
+  line-height: 1;
+}
+
+.qr-label {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.qr-del {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.qr-sync {
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.hint {
+  margin-top: 20rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.reset-hint {
+  margin-top: 4rpx;
+}
+
+.preference-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.preference-copy .field-label {
+  width: auto;
+}
+
+.center {
+  text-align: center;
+  white-space: pre-wrap;
+  margin-top: 40rpx;
+}
+
+.bottom-space {
+  height: 60rpx;
+}

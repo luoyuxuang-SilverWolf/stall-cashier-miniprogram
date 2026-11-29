@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="card">
+    <view class="title">报价横向对比</view>
+    <view class="hint">按报价测算，排名仅供选品参考。采购数量会考虑起订量并补足预计损耗；剩余资金按预计未售件数分摊。</view>
+    <picker range="{{sortOptions}}" range-key="label" value="{{sortIndex}}" bindchange="onSortChange">
+      <view class="field"><view class="label">排序指标</view><view class="select">{{sortOptions[sortIndex].label}} ›</view></view>
+    </picker>
+    <view class="field"><view class="label">总投入预算上限（元，留空不限制）</view><input class="input" type="digit" value="{{budgetText}}" placeholder="例如 500" bindinput="onBudgetInput" /></view>
+  </view>
+  <view class="card danger-text" wx:if="{{budgetError}}">{{budgetError}}</view>
+  <view class="card" wx:for="{{rows}}" wx:key="key" data-id="{{item.candidateId}}" bindtap="openCandidate">
+    <view class="row"><view><text class="ranking">{{index + 1}}</text><text class="offer">{{item.name}}</text></view><text class="pill">{{item.statusText}}</text></view>
+    <view class="subtitle">{{item.supplier}}{{item.spec ? ' · ' + item.spec : ''}}</view>
+    <view class="metric"><text>计划采购 / 可售</text><text class="value">{{item.quantity}} / {{item.usableQty}} 件</text></view>
+    <view class="metric"><text>单件到手成本 / 总投入</text><text class="value">¥{{item.unitCostText}} / ¥{{item.totalText}}</text></view>
+    <view class="metric"><text>单件毛利 / 毛利率</text><text class="value">{{item.unitProfitText}} / {{item.marginText}}</text></view>
+    <view class="metric"><text>预计销量 / 利润</text><text class="value">{{item.salesText}} / {{item.forecastProfitText}}</text></view>
+    <view class="metric"><text>预计剩余库存 / 占用资金</text><text class="value">{{item.unsoldText}}</text></view>
+    <view class="hint">点击查看候选品和取舍原因</view>
+  </view>
+  <view class="empty" wx:if="{{!rows.length && !budgetError}}">没有可比较的报价，请检查预算或添加供应商报价。</view>
+</view>

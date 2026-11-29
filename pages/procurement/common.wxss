@@ -1,0 +1,46 @@
+.page { min-height: 100vh; padding: 24rpx 24rpx 48rpx; background: var(--bg); }
+.card { padding: 32rpx; margin-bottom: 20rpx; border-radius: 24rpx; background: var(--card); }
+.title { font-size: 34rpx; font-weight: 700; color: var(--text); }
+.subtitle, .hint { font-size: 24rpx; color: var(--text-2); line-height: 1.6; }
+.hint { margin: 16rpx 0 24rpx; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.wrap { flex-wrap: wrap; }
+.value { color: var(--text); font-weight: 600; }
+.accent { color: var(--primary); }
+.danger-text { color: var(--danger); }
+.muted { color: var(--text-3); }
+.button { display: flex; align-items: center; justify-content: center; min-height: 76rpx; padding: 0 22rpx; border-radius: 18rpx; background: var(--primary); color: #fff; font-weight: 600; }
+.button.secondary { background: var(--primary-soft); color: var(--primary); }
+.button.quiet { background: var(--bg); color: var(--text-2); }
+.button.danger { background: var(--danger-soft); color: var(--danger); }
+.actions { display: flex; gap: 12rpx; margin-top: 22rpx; }
+.actions .button { flex: 1; font-size: 25rpx; }
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12rpx;
+  min-height: 0;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.label { width: 100%; margin: 0; font-size: 26rpx; line-height: 1.4; color: var(--text-2); }
+.input, .textarea, .select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 14rpx;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 29rpx;
+}
+.input { height: 84rpx; min-height: 84rpx; padding: 0 20rpx; text-align: left; }
+.textarea { height: 150rpx; min-height: 150rpx; padding: 18rpx 20rpx; line-height: 1.5; text-align: left; }
+.select { min-height: 84rpx; padding: 20rpx; line-height: 44rpx; }
+.pill { display: inline-block; padding: 7rpx 16rpx; border-radius: 999rpx; background: var(--primary-soft); color: var(--primary); font-size: 23rpx; }
+.divider { height: 1rpx; margin: 20rpx 0; background: var(--line); }
+.metric { display: flex; justify-content: space-between; gap: 12rpx; padding: 8rpx 0; font-size: 27rpx; color: var(--text-2); }
+.metric > text { min-width: 0; flex: 1; }
+.metric .value { text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.empty { display: block; padding: 48rpx 24rpx; text-align: center; color: var(--text-2); line-height: 1.6; }
+.sticky { position: sticky; bottom: 0; padding: 20rpx 0 30rpx; background: var(--bg); }

@@ -1,0 +1,158 @@
+<view class="layout">
+  <view class="head">
+    <view class="shop-row">
+      <view class="shop-name">{{shopName}}</view>
+      <view class="head-actions">
+        <view class="hbtn" bindtap="toggleSearch">{{searchShow ? '关闭' : '搜索'}}</view>
+        <view class="hbtn" bindtap="openHangs">
+          {{hangLabel}}
+          <text wx:if="{{hangCount}}" class="badge">{{hangCount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{searchShow}}" class="search-box">
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="输入商品名搜索"
+        placeholder-class="ph"
+        focus
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearSearch">清除</text>
+    </view>
+
+    <scroll-view scroll-x class="cats" enable-flex show-scrollbar="{{false}}">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat {{activeCat === item.id ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCat"
+      >{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <scroll-view scroll-y class="body">
+    <view wx:if="{{!hasGoods}}" class="empty">
+      <view wx:if="{{isTeam && !teamBound}}">
+        <view class="empty-title">多人版还没绑定摊位</view>
+        <view class="empty-desc">去「我的 → 多人收银」创建或加入摊位</view>
+        <view class="empty-desc">商品和库存会自动从云端同步下来</view>
+        <view class="empty-actions">
+          <view class="btn btn-primary" bindtap="goMine">去绑定</view>
+        </view>
+      </view>
+
+      <view wx:if="{{isTeam && teamBound}}">
+        <view class="empty-title">共享摊位还没有商品</view>
+        <view class="empty-desc">请让店长到仓库新建商品并入库</view>
+        <view class="empty-actions">
+          <view class="btn btn-primary" bindtap="goWarehouse">去仓库查看</view>
+        </view>
+      </view>
+
+      <view wx:if="{{!isTeam}}">
+        <view class="empty-emoji">🛒</view>
+        <view class="empty-title">还没有商品</view>
+        <view class="empty-desc">先把摊位上卖的东西加进来，之后点一下就能算账</view>
+        <view class="empty-actions single-empty-actions">
+          <view class="btn btn-primary" bindtap="onLoadDemo">添加示例商品</view>
+          <view class="btn btn-ghost mt16" bindtap="goWarehouse">去仓库添加</view>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{hasGoods && filtered}}">
+      <view class="grid">
+        <view class="cell" wx:for="{{goods}}" wx:key="id">
+          <view
+            class="goods {{item.qty ? 'active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onAdd"
+            bindlongpress="onLongPress"
+          >
+            <view class="thumb" style="background: {{item.hue}}">{{item.initial}}</view>
+            <view class="gname">{{item.name}}</view>
+            <view class="gprice num">¥{{item.priceText}}</view>
+            <view wx:if="{{item.qty}}" class="gqty">{{item.qty}}</view>
+            <view wx:if="{{item.soldOut}}" class="soldout">缺货</view>
+          </view>
+        </view>
+      </view>
+      <view class="tips">
+        点一下加入 · 长按改数量 / 折扣 / 改价<text wx:if="{{hiddenCount > 0}}" class="tips-hidden" bindtap="goWarehouse"> · {{hiddenCount}} 个已下架或缺货</text>
+      </view>
+    </block>
+
+    <view wx:if="{{hasGoods && !filtered && noSellable}}" class="empty">
+      <view class="empty-title">现在没有可卖的商品</view>
+      <view class="empty-desc">商品可能都下架了，或者已经卖完。去仓库上架或补货。</view>
+      <view class="empty-actions">
+        <view class="btn btn-primary" bindtap="goWarehouse">去仓库</view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasGoods && !filtered && !noSellable}}" class="empty">
+      <view class="empty-title">这个分类下没有商品</view>
+      <view class="empty-desc">换个分类看看，或去仓库添加</view>
+      <view class="empty-actions">
+        <view class="btn btn-ghost" bindtap="goWarehouse">去仓库</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bar">
+    <view class="bar-left" bindtap="openCart">
+      <view class="bar-amount">
+        <text class="bar-yen">¥</text>
+        <text class="num">{{cartAmountText}}</text>
+      </view>
+      <view class="bar-sub">
+        {{cartCount}} 件<text wx:if="{{cartDiscountText}}" class="bar-dis"> · 已优惠 ¥{{cartDiscountText}}</text>
+      </view>
+    </view>
+    <view class="bar-btn ghost" bindtap="onHang">挂单</view>
+    <view class="bar-btn primary {{cartCount ? '' : 'disabled'}}" bindtap="goCheckout">结算</view>
+  </view>
+</view>
+
+<cart-sheet
+  show="{{cartShow}}"
+  items="{{cartItems}}"
+  count="{{cartCount}}"
+  amount-text="{{cartAmountText}}"
+  discount-text="{{cartDiscountText}}"
+  bind:close="onCartClose"
+  bind:clear="onCartClear"
+  bind:inc="onCartInc"
+  bind:dec="onCartDec"
+  bind:edit="onCartEdit"
+  bind:submit="onCartSubmit"
+/>
+
+<line-editor
+  show="{{editorShow}}"
+  line="{{editorLine}}"
+  bind:close="onEditorClose"
+  bind:confirm="onEditorConfirm"
+  bind:remove="onEditorRemove"
+/>
+
+<view wx:if="{{hangShow}}" class="modal" bindtap="closeHangs">
+  <view class="modal-box" catchtap="noop">
+    <view class="modal-title">挂起的订单</view>
+    <scroll-view scroll-y class="modal-list">
+      <view class="hang" wx:for="{{hangs}}" wx:key="id">
+        <view class="hang-info" data-id="{{item.id}}" bindtap="onResume">
+          <view class="hang-label">{{item.label}}</view>
+          <view class="hang-sub">{{item.count}} 件 · ¥{{item.amountText}}</view>
+        </view>
+        <view class="hang-del" data-id="{{item.id}}" bindtap="onDropHang">删除</view>
+      </view>
+    </scroll-view>
+    <view class="modal-close" bindtap="closeHangs">关闭</view>
+  </view>
+</view>

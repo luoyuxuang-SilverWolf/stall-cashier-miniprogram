@@ -1,0 +1,269 @@
+/* ============ 设计变量 ============ */
+page {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #16181d;
+  --text-2: #6b7280;
+  --text-3: #a0a5ae;
+  --line: #ecedf1;
+  --primary: #ff5a1f;
+  --primary-soft: #fff0ea;
+  --success: #16a34a;
+  --success-soft: #e9f7ee;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --warn: #f59e0b;
+
+  background: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.45;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --bg: #0f1115;
+    --card: #1a1d23;
+    --text: #f3f4f6;
+    --text-2: #9aa1ac;
+    --text-3: #6b7280;
+    --line: #272b33;
+    --primary-soft: #2c1a12;
+    --success-soft: #10261a;
+    --danger-soft: #2a1416;
+  }
+}
+
+view,
+text,
+scroll-view,
+input,
+button {
+  box-sizing: border-box;
+}
+
+/* ============ 布局工具 ============ */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.fill {
+  flex: 1;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.dim {
+  color: var(--text-3);
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.small {
+  font-size: 24rpx;
+}
+
+.mt8 {
+  margin-top: 8rpx;
+}
+
+.mt16 {
+  margin-top: 16rpx;
+}
+
+.mt24 {
+  margin-top: 24rpx;
+}
+
+.px24 {
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+}
+
+/* ============ 卡片 ============ */
+.card {
+  background: var(--card);
+  border-radius: 24rpx;
+  padding: 24rpx;
+}
+
+.card + .card {
+  margin-top: 20rpx;
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: var(--card);
+  color: var(--text);
+  border: 2rpx solid var(--line);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-disabled {
+  opacity: 0.4;
+}
+
+.btn-hover {
+  opacity: 0.85;
+}
+
+/* ============ 标签 ============ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 34rpx;
+  padding: 0 10rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  line-height: 1;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tag-gray {
+  background: var(--bg);
+  color: var(--text-2);
+}
+
+.tag-green {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.tag-red {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ============ 表单 ============ */
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+  padding: 0 4rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  width: 180rpx;
+  flex: none;
+  color: var(--text-2);
+  font-size: 28rpx;
+}
+
+.field-value {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 30rpx;
+}
+
+.field switch {
+  margin-left: auto;
+}
+
+.field-input {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 30rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+}
+
+.input-placeholder {
+  color: var(--text-3);
+}
+
+/* ============ 空态 ============ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 60rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: var(--text-2);
+  margin-top: 24rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: var(--text-3);
+  margin-top: 12rpx;
+  line-height: 1.6;
+}
+
+/* ============ 通用底栏 ============ */
+.footer-bar {
+  flex: none;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1rpx solid var(--line);
+}
